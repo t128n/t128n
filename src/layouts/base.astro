@@ -1,5 +1,4 @@
 ---
-import "@/styles/open.css";
 import "@/styles/site.css";
 
 import Header from "@/components/header.astro";
@@ -78,6 +77,8 @@ const ogImage = new URL(`/og/${ogRoute}.jpg`, Astro.site ?? site.url);
     <link rel="me" href={site.social.github} />
     <link rel="me" href={site.social.bluesky} />
     <link rel="me" href={site.social.email} />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/open.css@main/open.css" />
 
     <slot name="head" />
   </head>
