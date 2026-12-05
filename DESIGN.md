@@ -15,8 +15,9 @@
 
 - Astro static site generation.
 - Astro content collections for blog articles.
-- `src/styles/open.css` (`@layer open`) for all base, layout, typography,
-  navigation, table, and pane styling.
+- `open.css` (`@layer open`), loaded from a pinned jsDelivr URL in
+  `src/layouts/base.astro`, for all base, layout, typography, navigation, table,
+  and pane styling.
 - Markdown for articles, with MDX available when needed.
 - Astro's built-in Shiki syntax highlighting.
 
@@ -26,6 +27,7 @@
   `<footer>` status bars and `<main>` as the workspace between them.
 - The homepage presents the name, introduction, Connect list, and recent posts
   in `<main>`.
+- The header links to the blog and the RSS feed.
 - The blog index uses a semantic `<table>` with date and post columns.
 - Article pages use a breadcrumb `<nav>` and a `<article>` pane with `<hgroup>`
   header, content, and a `<footer>` back link.
@@ -48,6 +50,10 @@ Articles live in `src/content/blog` and use typed frontmatter:
 
 Drafts remain visible during development and are excluded from production
 builds. There are no tags, categories, authors, or series.
+
+Documentation lives in `docs/` and is not published. `scripts/docs-check.ts`
+enforces export coverage, cross-links, file links, anchors, and type-checked
+examples. `docs/agents/` and `docs/preview/` are not part of the docs target.
 
 ## Custom CSS
 
