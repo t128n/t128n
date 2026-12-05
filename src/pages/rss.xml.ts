@@ -1,13 +1,11 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
-import { isPublished, postUrl, sortByPublishedAt } from "@/lib/posts";
+import { postUrl, publishedPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection("blog"))
-    .filter((post) => isPublished(post))
-    .toSorted(sortByPublishedAt);
+  const posts = publishedPosts(await getCollection("blog"));
 
   return rss({
     title: site.title,

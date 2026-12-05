@@ -13,7 +13,7 @@ function cellsOf(rects: Rect[]): Set<string> {
 const key = (cells: Array<[number, number]>) => new Set(cells.map(([x, y]) => `${x},${y}`));
 
 describe("glyphs", () => {
-  // Cells copied from src/components/wordmark.astro.
+  // Golden cell set for the t128n wordmark, which renders through toSvg.
   it("reproduces the t128n wordmark", () => {
     const l = layout("t128n");
     expect(l.width).toBe(18);
@@ -65,6 +65,18 @@ describe("glyphs", () => {
     expect(svg).toContain('xmlns="http://www.w3.org/2000/svg"');
     expect(svg).toContain('width="30" height="50"');
     expect(svg).toContain('fill="#fff"');
+  });
+
+  it("renders the wordmark with the frame the component relies on", () => {
+    const svg = toSvg("t128n");
+    expect(svg).toContain('viewBox="0 0 18 5"');
+    expect(svg).toContain('fill="currentColor"');
+    expect(svg).toContain('shape-rendering="crispEdges"');
+    expect(svg).toContain('fill-opacity="0.22"');
+    expect(svg.match(/<path /g)).toHaveLength(2);
+    // CSS sizes the svg; it must not carry intrinsic width or height.
+    expect(svg).not.toContain(" width=");
+    expect(svg).not.toContain(" height=");
   });
 
   it("omits shadows when asked", () => {

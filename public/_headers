@@ -1,0 +1,3 @@
+# Social images are regenerated per build and the URLs are not content-hashed.
+/og/*
+  Cache-Control: public, max-age=3600

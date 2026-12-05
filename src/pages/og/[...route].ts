@@ -1,7 +1,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
-import { isPublished, postUrl } from "@/lib/posts";
-import { renderOgImage } from "@/lib/og";
+import { collectOgPages, renderOgImage } from "@/lib/og";
+import { postUrl, publishedPosts } from "@/lib/posts";
 
 // Auto-discover all static .astro pages in src/pages (excluding dynamic routes)
 const astroPages = import.meta.glob<{ title?: string; description?: string }>(
@@ -9,42 +9,35 @@ const astroPages = import.meta.glob<{ title?: string; description?: string }>(
   { eager: true },
 );
 
-const staticPages: Record<string, { title: string; description?: string }> = {};
-
-for (const [path, mod] of Object.entries(astroPages)) {
-  if (mod.title) {
-    const slug = path
-      .replace(/^\/src\/pages\//, "")
-      .replace(/\.astro$/, "")
-      .replace(/\/index$/, "");
-    staticPages[slug === "" ? "index" : slug] = {
-      title: mod.title,
-      description: mod.description,
-    };
-  }
+/** The published pathname for a page file: `/src/pages/blog/index.astro` is `/blog/`. */
+function pagePathname(file: string): string {
+  const route = file
+    .replace(/^\/src\/pages/, "")
+    .replace(/\.astro$/, "")
+    .replace(/\/index$/, "");
+  return route === "" ? "/" : `${route}/`;
 }
 
+// One image per page that exports `title`.
+const staticPages = Object.entries(astroPages).flatMap(([file, mod]) =>
+  mod.title
+    ? [{ pathname: pagePathname(file), title: mod.title, description: mod.description }]
+    : [],
+);
+
 export const getStaticPaths: GetStaticPaths = async () => {
-  const posts = await getCollection("blog");
-  const postPages: Record<string, { title: string; description?: string }> = Object.fromEntries(
-    posts
-      .filter((post) => isPublished(post))
-      .map((post) => [
-        postUrl(post)
-          .replace(/^\/|\/$/g, "")
-          .replace(/\//g, "-"),
-        {
-          title: post.data.title,
-          description: post.data.description,
-        },
-      ]),
-  );
+  const posts = publishedPosts(await getCollection("blog"));
 
-  const allPages = { ...staticPages, ...postPages };
-
-  return Object.entries(allPages).map(([slug, data]) => ({
+  return collectOgPages([
+    ...staticPages,
+    ...posts.map((post) => ({
+      pathname: postUrl(post),
+      title: post.data.title,
+      description: post.data.description,
+    })),
+  ]).map(({ slug, title, description }) => ({
     params: { route: `${slug}.jpg` },
-    props: { data },
+    props: { data: { title, description } },
   }));
 };
 
@@ -55,7 +48,6 @@ export const GET: APIRoute = async ({ props }) => {
   return new Response(Buffer.from(imageBuffer), {
     headers: {
       "Content-Type": "image/jpeg",
-      "Cache-Control": "public, max-age=31536000, immutable",
     },
   });
 };

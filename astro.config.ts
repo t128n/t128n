@@ -8,12 +8,17 @@ export default defineConfig({
   site: "https://t128n.dev",
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith("/404/") && !page.endsWith("/glyphs/"),
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        return pathname !== "/404/" && pathname !== "/glyphs/";
+      },
     }),
     mdx(),
   ],
   redirects: {
+    "/go/bsky": "http://mu.social/profile/t128n.dev",
     "/writing": "/blog/",
+    "/writing/[...slug]": "/blog/[...slug]",
   },
   markdown: {
     shikiConfig: {

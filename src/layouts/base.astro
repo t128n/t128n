@@ -3,6 +3,7 @@ import "@/styles/site.css";
 
 import Header from "@/components/header.astro";
 import Footer from "@/components/footer.astro";
+import { ogSlug } from "@/lib/og";
 import { site } from "@/lib/site";
 
 interface Props {
@@ -26,11 +27,7 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
-const ogRoute =
-  Astro.url.pathname === "/"
-    ? "index"
-    : Astro.url.pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-");
-const ogImage = new URL(`/og/${ogRoute}.jpg`, Astro.site ?? site.url);
+const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? site.url);
 ---
 
 <!doctype html>
@@ -78,7 +75,7 @@ const ogImage = new URL(`/og/${ogRoute}.jpg`, Astro.site ?? site.url);
     <link rel="me" href={site.social.bluesky} />
     <link rel="me" href={site.social.email} />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/open.css@main/open.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/open.css@cdde3b527645e1369135d220e0bd515dc6eb81a5/open.css" />
 
     <slot name="head" />
   </head>

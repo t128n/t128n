@@ -2,14 +2,14 @@
 import Base from "@/layouts/base.astro";
 import { GROUPS, toSvg } from "@/lib/glyphs";
 
+export const title = "glyphs";
+export const description =
+  "Pixel glyphs from the t128n wordmark. Type text, copy or download it as SVG.";
+
 const initial = "t128n";
 ---
 
-<Base
-  title="glyphs"
-  description="Pixel glyphs from the t128n wordmark. Type text, copy or download it as SVG."
-  noindex
->
+<Base title={title} description={description} noindex>
   <h1>glyphs</h1>
   <p>
     the t128n wordmark as a typeface. type something, then copy or download it as svg. click a glyph
@@ -67,88 +67,8 @@ const initial = "t128n";
   }
 
   <script>
-    import { layout, toSvg } from "@/lib/glyphs";
+    import { mount } from "@/lib/glyph-editor";
 
-    const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-    const text = $<HTMLInputElement>("glyph-text");
-    const color = $<HTMLInputElement>("glyph-color");
-    const size = $<HTMLInputElement>("glyph-size");
-    const shadow = $<HTMLInputElement>("glyph-shadow");
-    const preview = $("glyph-preview");
-    const warning = $("glyph-warning");
-    const status = $("glyph-status");
-
-    // Start from the page's text color so the preview is readable in either theme.
-    const computed = getComputedStyle(document.body).color.match(/\d+/g);
-    if (computed) {
-      color.value =
-        "#" +
-        computed
-          .slice(0, 3)
-          .map((n) => Number(n).toString(16).padStart(2, "0"))
-          .join("");
-    }
-
-    const options = (cell?: number) => ({
-      shadow: shadow.checked,
-      color: color.value,
-      cell,
-    });
-    const cellSize = () => Math.min(64, Math.max(1, Math.round(Number(size.value)) || 16));
-    const exportSvg = () => toSvg(text.value, options(cellSize()));
-
-    function render() {
-      preview.innerHTML = toSvg(text.value, options());
-      const { missing } = layout(text.value);
-      const unique = [...new Set(missing)];
-      warning.hidden = unique.length === 0;
-      warning.textContent = unique.length ? `no glyph yet for ${unique.join(" ")}` : "";
-    }
-
-    function say(message: string) {
-      status.textContent = message;
-      window.setTimeout(() => {
-        if (status.textContent === message) status.textContent = "";
-      }, 2000);
-    }
-
-    for (const el of [text, color, size, shadow]) el.addEventListener("input", render);
-
-    document.querySelectorAll<HTMLButtonElement>(".glyph-key").forEach((key) =>
-      key.addEventListener("click", () => {
-        const start = text.selectionStart ?? text.value.length;
-        const end = text.selectionEnd ?? start;
-        const char = key.dataset.char ?? "";
-        text.setRangeText(char, start, end, "end");
-        text.focus();
-        render();
-      }),
-    );
-
-    $("glyph-copy").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(exportSvg());
-        say("copied");
-      } catch {
-        say("copy failed");
-      }
-    });
-
-    $("glyph-download").addEventListener("click", () => {
-      const name =
-        text.value
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "glyphs";
-      const url = URL.createObjectURL(new Blob([exportSvg()], { type: "image/svg+xml" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${name}.svg`;
-      a.click();
-      URL.revokeObjectURL(url);
-      say("downloaded");
-    });
-
-    render();
+    mount();
   </script>
 </Base>

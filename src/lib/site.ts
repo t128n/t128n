@@ -3,6 +3,7 @@ interface SiteConfig {
   title: string;
   description: string;
   author: string;
+  repo: string;
   social: Record<"bluesky" | "github" | "email", string>;
   blog: {
     title: string;
@@ -16,6 +17,7 @@ export const site = {
   description:
     "Technical Product Owner and Software Engineer in the automotive industry. Building and managing data and software systems, defining technical standards, studying Business Informatics at BHT Berlin.",
   author: "Torben Haack",
+  repo: "t128n/t128n",
   social: {
     bluesky: "https://bsky.app/profile/t128n.dev",
     github: "https://github.com/t128n",

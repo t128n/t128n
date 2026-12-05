@@ -5,6 +5,48 @@ import ogSvgTemplate from "@/assets/og.svg?raw";
 
 const liquid = new Liquid();
 
+/**
+ * The single Open Graph route convention: a pathname becomes the slug under
+ * `/og/`, so `/` is `index` and `/blog/hello-world/` is `blog-hello-world`.
+ */
+export function ogSlug(pathname: string): string {
+  const trimmed = pathname.replace(/^\/+|\/+$/g, "");
+  return trimmed === "" ? "index" : trimmed.replace(/\//g, "-");
+}
+
+/**
+ * Collect the pages that get a generated Open Graph image, one per pathname.
+ *
+ * `ogSlug` flattens `/` to `-`, so `/blog/a/b/` and `/blog/a-b/` both become
+ * `blog-a-b`. The route turns this list into static paths, where a duplicate
+ * slug means one image silently replaces the other. Throw instead, naming the
+ * slug and both pathnames, so the build fails where the ambiguity starts.
+ */
+export function collectOgPages(
+  sources: Array<{ pathname: string; title: string; description?: string }>,
+): Array<{ slug: string; title: string; description?: string }> {
+  const pages = new Map<
+    string,
+    {
+      pathname: string;
+      page: { slug: string; title: string; description?: string };
+    }
+  >();
+
+  for (const { pathname, title, description } of sources) {
+    const slug = ogSlug(pathname);
+    const existing = pages.get(slug);
+    if (existing) {
+      throw new Error(
+        `Open Graph slug collision: "${existing.pathname}" and "${pathname}" both map to /og/${slug}.jpg. Rename one path or change the slug convention so both images stay distinct.`,
+      );
+    }
+    pages.set(slug, { pathname, page: { slug, title, description } });
+  }
+
+  return [...pages.values()].map(({ page }) => page);
+}
+
 function escapeXml(unsafe: string): string {
   return unsafe.replace(/[<>&'"]/g, (c) => {
     switch (c) {

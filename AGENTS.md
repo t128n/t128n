@@ -1,6 +1,6 @@
 ## Tooling & Runtime
 
-Use **Bun** as the runtime and package manager, managed via `mise.toml` (`bun = "1.4.0"`). Always run scripts and commands using Bun (e.g. `bun run dev`, `bun run build`, `bun run fmt`, `bunx`, etc.).
+Use **Bun** as the runtime and package manager, managed via `mise.toml` (`bun = "1.4.2"`). Always run scripts and commands using Bun (e.g. `bun run dev`, `bun run build`, `bun run fmt`, `bunx`, etc.).
 
 ## Development
 

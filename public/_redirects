@@ -1,3 +1,8 @@
-# Preserve the former writing index URL.
+# Preserve former writing URLs, including the article slugs.
 /writing /blog/ 301
-/writing/* /blog/ 301
+/writing/ /blog/ 301
+
+# Short link used by the README.
+/go/bsky http://mu.social/profile/t128n.dev 301
+
+/writing/* /blog/:splat/ 301

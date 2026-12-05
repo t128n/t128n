@@ -2,14 +2,12 @@
 import { getCollection } from "astro:content";
 import Base from "@/layouts/base.astro";
 import { site } from "@/lib/site";
-import { formatDate, isPublished, postUrl, sortByPublishedAt } from "@/lib/posts";
+import { formatDate, postUrl, publishedPosts } from "@/lib/posts";
 
 export const title = site.blog.title;
 export const description = site.blog.description;
 
-const posts = (await getCollection("blog"))
-  .filter((post) => isPublished(post))
-  .toSorted(sortByPublishedAt);
+const posts = publishedPosts(await getCollection("blog"));
 ---
 
 <Base title={title} description={description}>
