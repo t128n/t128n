@@ -1,6 +1,8 @@
 ---
 import Base from "@/layouts/base.astro";
+import { buttonVariants } from "@/components/ui/button";
 import { GROUPS, toSvg } from "@/lib/glyphs";
+import { cn } from "@/lib/utils";
 
 export const title = "glyphs";
 export const description =
@@ -10,65 +12,93 @@ const initial = "t128n";
 ---
 
 <Base title={title} description={description} noindex>
-  <h1>glyphs</h1>
-  <p>
-    the t128n wordmark as a typeface. type something, then copy or download it as svg. click a glyph
-    below to add it.
-  </p>
-
-  <form id="glyph-form" autocomplete="off">
-    <label for="glyph-text">text</label>
-    <input
-      id="glyph-text"
-      name="text"
-      type="text"
-      value={initial}
-      spellcheck="false"
-      autocapitalize="off"
-      maxlength="120"
-    />
-
-    <p>
-      <label for="glyph-color">color</label>
-      <input id="glyph-color" name="color" type="color" value="#ffffff" />
-      <label for="glyph-size">px per cell</label>
-      <input id="glyph-size" name="size" type="number" min="1" max="64" value="16" />
-      <label><input id="glyph-shadow" name="shadow" type="checkbox" checked /> shadow</label>
+  <div class="max-w-3xl">
+    <h1 class="text-2xl font-semibold tracking-tight">glyphs</h1>
+    <p class="mt-2 max-w-[56ch] text-sm leading-6 text-muted-foreground">
+      the t128n wordmark as a typeface. type something, then copy or download it as svg. click a
+      glyph below to add it.
     </p>
-  </form>
 
-  <section aria-labelledby="preview-title">
-    <h2 id="preview-title">preview</h2>
-    <div id="glyph-preview" class="glyph-preview" set:html={toSvg(initial)} />
-    <p id="glyph-warning" class="glyph-warning" role="status" hidden></p>
-    <p class="glyph-actions">
-      <button type="button" id="glyph-copy">copy svg</button>
-      <button type="button" id="glyph-download">download svg</button>
-      <output id="glyph-status" aria-live="polite"></output>
-    </p>
-  </section>
+    <form id="glyph-form" class="mt-6 flex max-w-xl flex-col gap-3" autocomplete="off">
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="glyph-text" class="text-xs font-medium text-muted-foreground">text</label>
+        <input
+          id="glyph-text"
+          name="text"
+          type="text"
+          value={initial}
+          spellcheck="false"
+          autocapitalize="off"
+          maxlength="120"
+        />
+      </div>
 
-  {
-    GROUPS.map((group) => (
-      <section aria-labelledby={`group-${group.label}`}>
-        <h2 id={`group-${group.label}`}>{group.label}</h2>
-        <ul class="glyph-table">
-          {[...group.chars].map((char) => (
-            <li>
-              <button type="button" class="glyph-key" data-char={char} aria-label={`insert ${char}`}>
-                <span set:html={toSvg(char, { margin: 0 })} />
-                <small>{char}</small>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="glyph-color" class="text-xs font-medium text-muted-foreground">color</label>
+        <input id="glyph-color" name="color" type="color" value="#ffffff" />
+        <label for="glyph-size" class="ml-1 text-xs font-medium text-muted-foreground"
+          >px per cell</label
+        >
+        <input id="glyph-size" name="size" type="number" min="1" max="64" value="16" />
+        <label class="ml-1 flex items-center gap-2 text-xs font-medium text-muted-foreground">
+          <input id="glyph-shadow" name="shadow" type="checkbox" checked /> shadow
+        </label>
+      </div>
+    </form>
 
-  <script>
-    import { mount } from "@/lib/glyph-editor";
+    <section class="mt-10" aria-labelledby="preview-title">
+      <h2 id="preview-title" class="mb-3 text-base font-semibold">preview</h2>
+      <div id="glyph-preview" set:html={toSvg(initial)} />
+      <p id="glyph-warning" class="text-sm text-destructive" role="status" hidden></p>
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="glyph-copy"
+          class={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          copy svg
+        </button>
+        <button
+          type="button"
+          id="glyph-download"
+          class={buttonVariants({ variant: "outline", size: "sm" })}
+        >
+          download svg
+        </button>
+        <output id="glyph-status" class="text-xs text-muted-foreground" aria-live="polite"
+        ></output>
+      </div>
+    </section>
 
-    mount();
-  </script>
+    {
+      GROUPS.map((group) => (
+        <section class="mt-10" aria-labelledby={`group-${group.label}`}>
+          <h2 id={`group-${group.label}`} class="mb-3 text-base font-semibold">
+            {group.label}
+          </h2>
+          <ul class="flex flex-wrap gap-2">
+            {[...group.chars].map((char) => (
+              <li>
+                <button
+                  type="button"
+                  class={cn("glyph-key")}
+                  data-char={char}
+                  aria-label={`insert ${char}`}
+                >
+                  <span set:html={toSvg(char, { margin: 0 })} />
+                  <small>{char}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <script>
+      import { mount } from "@/lib/glyph-editor";
+
+      mount();
+    </script>
+  </div>
 </Base>

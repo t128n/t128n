@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taste · t128n.dev — warm off-white shadcn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap"
+    />
+    <script src="canvas.js"></script>
+    <style>
+      :root {
+        --canvas: #e9e9ec;
+        --canvas-ink: #6e6e73;
+
+        --taste-ground: #faf9f6;
+        --taste-card: #fdfcfa;
+        --taste-ink: #1b1a17;
+        --taste-ink-soft: #706c64;
+        --taste-muted: #f3f1eb;
+        --taste-active: #efece5;
+        --taste-line: #e6e2da;
+        --taste-input: #dcd8cf;
+        --taste-accent: #2f54eb;
+        --taste-accent-soft: #edf0ff;
+        --taste-success: #18794e;
+        --taste-success-soft: #eaf5ee;
+        --taste-warning: #9a5a08;
+        --taste-warning-soft: #fbf2e2;
+        --taste-destructive: #c0392b;
+        --taste-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+        --taste-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --taste-radius: 8px;
+        --taste-radius-sm: 6px;
+        --taste-ease: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+TASTE · t128n.dev
+Source:   t128n.dev home, writing, article and app screens · captured 2026-12-17
+Feels:    warm off-white, quiet product-grade, type-led, one cobalt accent; calm and exact.
+Rules:
+- Ground #faf9f6, card #fdfcfa, ink #1b1a17 / #706c64, borders #e6e2da; never pure white or cool grey.
+- Titles: Instrument Sans 600 at 24/32 or 30/36, tracking -0.025em; UI 14/20; reading 16/28.
+- Controls 6px, panels/tables/code 8px, table and code surfaces 1px #e6e2da; badges are pill.
+- Cobalt #2f54eb only for primary action, links and focus ring; badges use #eaf5ee / #fbf2e2 at 12px 500.
+- Hover tint #f3f1eb at 60%, active nav #efece5; no layout shadows, only control shadow-xs.
+- Motion is colour only, 150ms cubic-bezier(.4,0,.2,1); no scale, bounce or page transitions.
+Swaps:    Instrument Sans and JetBrains Mono are open-source (Fontsource); no licensed faces swapped.
+Avoid:    pure white cards, stacked hairlines, pill link buttons, heavy shadows, gradients, weights above 600.
+-->
+
+    <!-- Source: the reference screenshot, shown whole once. -->
+    <template id="source" data-name="Source · t128n.dev home, 1440×1000" data-w="720">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        figure {
+          margin: 0;
+          padding: 20px;
+        }
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border: 1px solid var(--taste-line);
+          border-radius: var(--taste-radius);
+        }
+        figcaption {
+          margin-top: 10px;
+          color: var(--taste-ink-soft);
+          font-size: 12px;
+          line-height: 18px;
+        }
+      </style>
+      <figure>
+        <img
+          src="./source.webp"
+          width="720"
+          height="500"
+          alt="t128n.dev homepage reference: warm off-white page, brand-only header, two-column profile and writing list."
+        />
+        <figcaption>
+          t128n.dev homepage · 1440×1000 · source.webp is the reference: not committed, remove it
+          before sharing
+        </figcaption>
+      </figure>
+    </template>
+
+    <!-- Palette -->
+    <template id="palette" data-name="Palette · warm paper, ink and cobalt" data-w="680">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          padding: 28px;
+        }
+        .strip {
+          display: flex;
+          height: 104px;
+          overflow: hidden;
+          border-radius: var(--taste-radius);
+          outline: 1px solid var(--taste-line);
+        }
+        .keys {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px 16px;
+          margin-top: 20px;
+        }
+        .key i {
+          display: block;
+          width: 14px;
+          height: 14px;
+          margin-bottom: 7px;
+          border-radius: 4px;
+          outline: 1px solid var(--taste-line);
+        }
+        .hex {
+          font-family: var(--taste-mono);
+          font-size: 11px;
+          line-height: 16px;
+        }
+        .role {
+          color: var(--taste-ink-soft);
+          font-size: 11px;
+          line-height: 15px;
+          margin-top: 1px;
+        }
+      </style>
+      <div class="wrap">
+        <div class="strip">
+          <div style="flex: 38; background: var(--taste-ground)"></div>
+          <div style="flex: 14; background: var(--taste-card)"></div>
+          <div style="flex: 12; background: var(--taste-muted)"></div>
+          <div style="flex: 8; background: var(--taste-active)"></div>
+          <div style="flex: 7; background: var(--taste-accent)"></div>
+          <div style="flex: 5; background: var(--taste-ink)"></div>
+          <div style="flex: 4; background: var(--taste-ink-soft)"></div>
+          <div style="flex: 4; background: var(--taste-line)"></div>
+          <div style="flex: 2; background: var(--taste-input)"></div>
+          <div style="flex: 1.5; background: var(--taste-success)"></div>
+          <div style="flex: 1.5; background: var(--taste-success-soft)"></div>
+          <div style="flex: 1; background: var(--taste-warning)"></div>
+          <div style="flex: 1; background: var(--taste-warning-soft)"></div>
+          <div style="flex: 1; background: var(--taste-destructive)"></div>
+        </div>
+        <div class="keys">
+          <div class="key">
+            <i style="background: var(--taste-ground)"></i>
+            <div class="hex">#faf9f6</div>
+            <div class="role">ground · page base</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-card)"></i>
+            <div class="hex">#fdfcfa</div>
+            <div class="role">card · tables, code, panels</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-muted)"></i>
+            <div class="hex">#f3f1eb</div>
+            <div class="role">muted · hover, sidebar wash</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-active)"></i>
+            <div class="hex">#efece5</div>
+            <div class="role">active · selected nav, ghost hover</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-accent)"></i>
+            <div class="hex">#2f54eb</div>
+            <div class="role">cobalt · primary, links, focus</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-accent-soft)"></i>
+            <div class="hex">#edf0ff</div>
+            <div class="role">brand wash · token only</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-ink)"></i>
+            <div class="hex">#1b1a17</div>
+            <div class="role">ink · titles, body</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-ink-soft)"></i>
+            <div class="hex">#706c64</div>
+            <div class="role">ink soft · copy, meta</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-line)"></i>
+            <div class="hex">#e6e2da</div>
+            <div class="role">line · borders, row rules</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-input)"></i>
+            <div class="hex">#dcd8cf</div>
+            <div class="role">input · control border</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-success)"></i>
+            <div class="hex">#18794e</div>
+            <div class="role">success · Ready badge</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-success-soft)"></i>
+            <div class="hex">#eaf5ee</div>
+            <div class="role">success soft · Ready fill</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-warning)"></i>
+            <div class="hex">#9a5a08</div>
+            <div class="role">warning · Building badge</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-warning-soft)"></i>
+            <div class="hex">#fbf2e2</div>
+            <div class="role">warning soft · Building fill</div>
+          </div>
+          <div class="key">
+            <i style="background: var(--taste-destructive)"></i>
+            <div class="hex">#c0392b</div>
+            <div class="role">destructive · invalid state</div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Fonts -->
+    <template id="fonts" data-name="Fonts · Instrument Sans and JetBrains Mono" data-w="640">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          display: grid;
+          gap: 30px;
+          padding: 28px;
+        }
+        .spec {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          gap: 8px 26px;
+          align-items: end;
+        }
+        .aa {
+          font-size: 94px;
+          line-height: 0.78;
+          letter-spacing: -0.035em;
+          font-weight: 600;
+        }
+        .set {
+          color: var(--taste-ink-soft);
+          font-size: 15px;
+          line-height: 23px;
+          word-break: break-word;
+        }
+        .weights {
+          grid-column: 1 / -1;
+          margin-top: 10px;
+          border-top: 1px solid var(--taste-line);
+        }
+        .weights div {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+          gap: 20px;
+          padding: 9px 0;
+          border-bottom: 1px solid var(--taste-line);
+          font-size: 20px;
+          line-height: 26px;
+        }
+        .weights span {
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-mono);
+          font-size: 11px;
+          line-height: 16px;
+        }
+        .name {
+          grid-column: 1 / -1;
+          margin-top: 8px;
+          color: var(--taste-ink-soft);
+          font-size: 12px;
+          line-height: 18px;
+        }
+        .mono .aa {
+          font-family: var(--taste-mono);
+          font-weight: 500;
+          font-size: 86px;
+          letter-spacing: -0.04em;
+        }
+      </style>
+      <div class="wrap">
+        <div class="spec">
+          <div class="aa" style="font-family: var(--taste-sans)">Aa</div>
+          <div class="set" style="font-family: var(--taste-sans)">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+          </div>
+          <div class="weights">
+            <div style="font-family: var(--taste-sans); font-weight: 600">
+              Quiet interface systems <span>600 · titles, section heads</span>
+            </div>
+            <div style="font-family: var(--taste-sans); font-weight: 500">
+              Build a bundle <span>500 · controls, row titles</span>
+            </div>
+            <div style="font-family: var(--taste-sans); font-weight: 400">
+              A local archive works offline <span>400 · body, muted copy</span>
+            </div>
+          </div>
+          <div class="name">Instrument Sans · variable 400–700 · headings, UI, reading</div>
+        </div>
+        <div class="spec mono">
+          <div class="aa">Aa</div>
+          <div class="set" style="font-family: var(--taste-mono); font-size: 13px">
+            ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789
+          </div>
+          <div class="weights">
+            <div style="font-family: var(--taste-mono); font-weight: 500">
+              bun add --offline <span>500 · badges, code labels</span>
+            </div>
+            <div style="font-family: var(--taste-mono); font-weight: 400">
+              Dec 17, 2026 · 3.8 MB <span>400 · dates, targets, code</span>
+            </div>
+          </div>
+          <div class="name">JetBrains Mono · variable 400–700 · metadata and code</div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Type scale -->
+    <template id="type-scale" data-name="Type scale · quiet product hierarchy" data-w="720">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .row {
+          display: grid;
+          grid-template-columns: 1fr 232px;
+          gap: 24px;
+          align-items: baseline;
+          padding: 13px 28px;
+          border-top: 1px solid var(--taste-line);
+        }
+        .row:first-child {
+          border-top: 0;
+          padding-top: 28px;
+        }
+        .row:last-child {
+          padding-bottom: 28px;
+        }
+        .label {
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-sans);
+          font-size: 11px;
+          line-height: 16px;
+        }
+      </style>
+      <div class="row">
+        <span style="font: 600 30px/36px var(--taste-sans); letter-spacing: -0.025em"
+          >Offline bundles for air-gapped machines</span
+        ><span class="label">article title · 600 · 30/36 · −0.025em</span>
+      </div>
+      <div class="row">
+        <span style="font: 600 24px/32px var(--taste-sans); letter-spacing: -0.025em"
+          >Workspace overview</span
+        ><span class="label">page title · 600 · 24/32 · −0.025em</span>
+      </div>
+      <div class="row">
+        <span style="font: 400 16px/28px var(--taste-sans)"
+          >A local archive keeps every dependency ready for machines without a network.</span
+        ><span class="label">reading body · 400 · 16/28 · 0</span>
+      </div>
+      <div class="row">
+        <span style="font: 400 16px/24px var(--taste-sans); color: var(--taste-ink-soft)"
+          >Built once. Carried anywhere.</span
+        ><span class="label">lead · 400 · 16/24 · 0</span>
+      </div>
+      <div class="row">
+        <span style="font: 400 14px/20px var(--taste-sans)"
+          >Turn a package reference into one portable file.</span
+        ><span class="label">UI body · 400 · 14/20 · 0</span>
+      </div>
+      <div class="row">
+        <span style="font: 600 14px/20px var(--taste-sans); letter-spacing: -0.025em"
+          >Recent bundles</span
+        ><span class="label">section title · 600 · 14/20 · −0.025em</span>
+      </div>
+      <div class="row">
+        <span style="font: 500 12px/16px var(--taste-sans)">Ready · Building · Paused</span
+        ><span class="label">badge · 500 · 12/16 · 0</span>
+      </div>
+      <div class="row">
+        <span style="font: 400 11px/16px var(--taste-mono); color: var(--taste-ink-soft)"
+          >Dec 17, 2026 · linux-x64 · 3.8 MB</span
+        ><span class="label">meta · mono 400 · 11/16 · 0</span>
+      </div>
+      <div class="row">
+        <span style="font: 400 12px/24px var(--taste-mono)"
+          >bun add --offline ./lumen-2.4.0.tgz</span
+        ><span class="label">code · mono 400 · 12/24 · 0</span>
+      </div>
+    </template>
+
+    <!-- Signature -->
+    <template id="signature" data-name="Signature · quiet profile and writing list" data-w="960">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .page {
+          padding: 20px 32px 30px;
+        }
+        .brand {
+          display: inline-block;
+          color: var(--taste-ink);
+          font-size: 14px;
+          line-height: 20px;
+          font-weight: 600;
+          letter-spacing: -0.025em;
+          text-decoration: none;
+        }
+        .brand:focus-visible {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 3px;
+          border-radius: 4px;
+        }
+        main {
+          display: grid;
+          grid-template-columns: 30% minmax(0, 1fr);
+          gap: 40px;
+          align-items: start;
+          margin-top: 34px;
+        }
+        h2 {
+          margin: 0;
+          font-size: 24px;
+          line-height: 32px;
+          font-weight: 600;
+          letter-spacing: -0.025em;
+        }
+        p.bio {
+          margin: 12px 0 0;
+          color: var(--taste-ink-soft);
+          font-size: 14px;
+          line-height: 24px;
+        }
+        .links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 4px 16px;
+          margin-top: 16px;
+          font-size: 14px;
+          line-height: 20px;
+        }
+        a.plain {
+          color: var(--taste-ink-soft);
+          text-decoration: none;
+          transition: color 150ms var(--taste-ease);
+        }
+        a.plain:hover {
+          color: var(--taste-ink);
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        a.plain:focus-visible {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 3px;
+          border-radius: 4px;
+        }
+        .row {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 16px;
+          margin: 0 -12px;
+          padding: 12px;
+          border-radius: var(--taste-radius-sm);
+          text-decoration: none;
+          color: inherit;
+          transition: background-color 150ms var(--taste-ease);
+        }
+        .row:hover,
+        .row.is-hover {
+          background: color-mix(in srgb, var(--taste-muted) 70%, transparent);
+        }
+        .row:focus-visible {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 2px;
+        }
+        .row-title {
+          display: block;
+          color: var(--taste-ink);
+          font-size: 16px;
+          line-height: 24px;
+          font-weight: 500;
+          letter-spacing: -0.015em;
+        }
+        .row-desc {
+          display: block;
+          max-width: 54ch;
+          margin-top: 4px;
+          color: var(--taste-ink-soft);
+          font-size: 12px;
+          line-height: 20px;
+        }
+        .row time {
+          flex-shrink: 0;
+          padding-top: 4px;
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-mono);
+          font-size: 11px;
+          line-height: 16px;
+          white-space: nowrap;
+        }
+        .all {
+          display: inline-block;
+          margin-top: 8px;
+          color: var(--taste-accent);
+          font-size: 12px;
+          line-height: 16px;
+          font-weight: 500;
+          text-decoration: none;
+        }
+        .all:hover {
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        .all:focus-visible {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 3px;
+          border-radius: 4px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          a.plain,
+          .row {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="page">
+        <a class="brand" href="#">juniper.dev</a>
+        <main>
+          <section>
+            <h2>Mara Voss</h2>
+            <p class="bio">
+              Technical product designer and frontend engineer in Berlin. I build calm tools for
+              data-heavy teams and write about interface systems.
+            </p>
+            <div class="links">
+              <a class="plain" href="#">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="plain" href="#">Bluesky <span aria-hidden="true">↗</span></a>
+              <a class="plain" href="#">Email</a>
+              <a class="plain" href="#">RSS</a>
+            </div>
+          </section>
+          <section>
+            <a class="row is-hover" href="#">
+              <span>
+                <span class="row-title">Quiet interface notes</span>
+                <span class="row-desc"
+                  >A short field guide to keeping dense tools calm and legible.</span
+                >
+              </span>
+              <time>Dec 12, 2026</time>
+            </a>
+            <a class="all" href="#">All posts <span aria-hidden="true">→</span></a>
+          </section>
+        </main>
+      </div>
+    </template>
+
+    <!-- Buttons -->
+    <template id="buttons" data-name="Button · primary states and variants" data-w="680">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          display: grid;
+          gap: 24px;
+          padding: 28px;
+        }
+        .states {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 14px;
+          align-items: end;
+        }
+        .cell {
+          display: grid;
+          justify-items: start;
+          gap: 8px;
+        }
+        .cap {
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-mono);
+          font-size: 10px;
+          line-height: 14px;
+        }
+        .variants {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 10px;
+        }
+        .btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          height: 36px;
+          padding: 0 16px;
+          border: 1px solid transparent;
+          border-radius: var(--taste-radius-sm);
+          font: 500 14px/1 var(--taste-sans);
+          white-space: nowrap;
+          cursor: pointer;
+          text-decoration: none;
+          transition:
+            background-color 150ms var(--taste-ease),
+            border-color 150ms var(--taste-ease),
+            color 150ms var(--taste-ease);
+        }
+        .btn:focus-visible,
+        .btn.is-focus {
+          outline: none;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--taste-accent) 50%, transparent);
+        }
+        .primary {
+          border-color: var(--taste-accent);
+          background: var(--taste-accent);
+          color: #fff;
+          box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+        }
+        .primary:hover,
+        .primary.is-hover {
+          background: color-mix(in srgb, var(--taste-accent) 90%, transparent);
+          border-color: transparent;
+        }
+        .primary:active,
+        .primary.is-press {
+          background: color-mix(in srgb, var(--taste-accent) 84%, transparent);
+        }
+        .outline {
+          border-color: var(--taste-input);
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+        }
+        .outline:hover,
+        .outline.is-hover {
+          background: var(--taste-active);
+          border-color: var(--taste-input);
+        }
+        .secondary {
+          background: #f2f0ea;
+          color: #24231f;
+        }
+        .secondary:hover,
+        .secondary.is-hover {
+          background: color-mix(in srgb, #f2f0ea 80%, transparent);
+        }
+        .ghost {
+          background: transparent;
+          color: var(--taste-ink);
+        }
+        .ghost:hover,
+        .ghost.is-hover {
+          background: var(--taste-active);
+        }
+        .sm {
+          height: 32px;
+          padding: 0 12px;
+          border-radius: var(--taste-radius-sm);
+          font-size: 12px;
+        }
+        .btn:disabled,
+        .btn.is-disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .btn {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="wrap">
+        <div class="states">
+          <div class="cell">
+            <span class="cap">rest</span
+            ><button class="btn primary" type="button">Build bundle</button>
+          </div>
+          <div class="cell">
+            <span class="cap">hover</span
+            ><button class="btn primary is-hover" type="button">Build bundle</button>
+          </div>
+          <div class="cell">
+            <span class="cap">focus</span
+            ><button class="btn primary is-focus" type="button">Build bundle</button>
+          </div>
+          <div class="cell">
+            <span class="cap">disabled</span
+            ><button class="btn primary" type="button" disabled>Build bundle</button>
+          </div>
+        </div>
+        <div class="variants">
+          <button class="btn outline" type="button">Copy command</button>
+          <button class="btn outline is-hover" type="button">Copy command</button>
+          <button class="btn secondary" type="button">Secondary</button>
+          <button class="btn ghost" type="button">Cancel</button>
+          <button class="btn ghost is-hover" type="button">Cancel</button>
+          <button class="btn primary sm" type="button">New bundle</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- Fields -->
+    <template id="fields" data-name="Field · input, select and focus ring" data-w="640">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 18px 20px;
+          padding: 28px;
+        }
+        .field {
+          display: grid;
+          gap: 8px;
+          align-content: start;
+        }
+        label {
+          font-size: 14px;
+          line-height: 1;
+          font-weight: 500;
+        }
+        .hint {
+          color: var(--taste-ink-soft);
+          font-size: 12px;
+          line-height: 16px;
+        }
+        input,
+        select,
+        textarea {
+          width: 100%;
+          box-sizing: border-box;
+          border: 1px solid var(--taste-input);
+          border-radius: var(--taste-radius-sm);
+          background: transparent;
+          color: var(--taste-ink);
+          font: 400 14px/20px var(--taste-sans);
+          padding: 0 12px;
+          height: 36px;
+          box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+          outline: none;
+          transition:
+            border-color 150ms var(--taste-ease),
+            box-shadow 150ms var(--taste-ease);
+        }
+        textarea {
+          height: auto;
+          min-height: 68px;
+          padding: 8px 12px;
+          resize: vertical;
+        }
+        input::placeholder {
+          color: var(--taste-ink-soft);
+        }
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible,
+        .is-focus {
+          border-color: var(--taste-accent);
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--taste-accent) 50%, transparent);
+        }
+        .select {
+          position: relative;
+        }
+        select {
+          appearance: none;
+          padding-right: 34px;
+          cursor: pointer;
+          background: transparent;
+        }
+        .chev {
+          position: absolute;
+          right: 10px;
+          top: 50%;
+          width: 15px;
+          height: 15px;
+          margin-top: -7.5px;
+          color: var(--taste-ink-soft);
+          pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          input,
+          select,
+          textarea {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="wrap">
+        <div class="field">
+          <label for="taste-ref">Package reference</label>
+          <input id="taste-ref" type="text" value="lumen@2.4.0" />
+          <span class="hint">Resolves peers automatically.</span>
+        </div>
+        <div class="field">
+          <label for="taste-search">Search</label>
+          <input
+            id="taste-search"
+            class="is-focus"
+            type="search"
+            value="lumen"
+            placeholder="Search bundles…"
+          />
+          <span class="hint">Searches bundles and versions.</span>
+        </div>
+        <div class="field">
+          <label for="taste-target">Target</label>
+          <div class="select">
+            <select id="taste-target">
+              <option>linux-x64</option>
+              <option>darwin-arm64</option>
+              <option>win32-x64</option>
+            </select>
+            <svg
+              class="chev"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </div>
+        </div>
+        <div class="field">
+          <label for="taste-note">Note</label>
+          <textarea id="taste-note" rows="2">Carry to offline hosts.</textarea>
+        </div>
+      </div>
+    </template>
+
+    <!-- Table -->
+    <template id="table" data-name="Table · warm surface and status badges" data-w="700">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          padding: 28px;
+        }
+        .panel {
+          overflow: hidden;
+          border: 1px solid var(--taste-line);
+          border-radius: var(--taste-radius);
+          background: var(--taste-card);
+        }
+        table {
+          width: 100%;
+          border-collapse: collapse;
+        }
+        th {
+          height: 40px;
+          padding: 0 12px;
+          text-align: left;
+          color: var(--taste-ink-soft);
+          font-size: 12px;
+          line-height: 16px;
+          font-weight: 500;
+          border-bottom: 1px solid var(--taste-line);
+        }
+        td {
+          padding: 12px;
+          color: var(--taste-ink);
+          font-size: 14px;
+          line-height: 20px;
+          border-bottom: 1px solid var(--taste-line);
+        }
+        tr:last-child td {
+          border-bottom: 0;
+        }
+        tbody tr {
+          transition: background-color 150ms var(--taste-ease);
+        }
+        tbody tr:hover,
+        tbody tr.is-hover {
+          background: color-mix(in srgb, var(--taste-muted) 55%, transparent);
+        }
+        th:last-child,
+        td:last-child {
+          text-align: right;
+        }
+        .name {
+          color: var(--taste-ink);
+          font-weight: 500;
+          text-decoration: none;
+        }
+        .name:hover {
+          color: var(--taste-accent);
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        .name:focus-visible {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 3px;
+          border-radius: 4px;
+        }
+        .mono {
+          font-family: var(--taste-mono);
+          font-size: 12px;
+          line-height: 16px;
+        }
+        .dim {
+          color: var(--taste-ink-soft);
+        }
+        .badge {
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid transparent;
+          border-radius: 999px;
+          padding: 2px 8px;
+          font-size: 12px;
+          line-height: 16px;
+          font-weight: 500;
+          white-space: nowrap;
+        }
+        .success {
+          color: var(--taste-success);
+          background: var(--taste-success-soft);
+          border-color: color-mix(in srgb, var(--taste-success) 15%, transparent);
+        }
+        .warning {
+          color: var(--taste-warning);
+          background: var(--taste-warning-soft);
+          border-color: color-mix(in srgb, var(--taste-warning) 15%, transparent);
+        }
+        .muted {
+          color: var(--taste-ink-soft);
+          background: var(--taste-muted);
+          border-color: var(--taste-line);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          tbody tr {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="wrap">
+        <div class="panel">
+          <table>
+            <thead>
+              <tr>
+                <th>Bundle</th>
+                <th>Status</th>
+                <th>Target</th>
+                <th>Size</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-hover">
+                <td><a class="name" href="#">lumen@2.4.0 + 4 peers</a></td>
+                <td><span class="badge success">Ready</span></td>
+                <td class="mono">linux-x64</td>
+                <td class="dim">14.2 MB</td>
+              </tr>
+              <tr>
+                <td class="name">cinder@0.9.3 + 2 peers</td>
+                <td><span class="badge warning">Building</span></td>
+                <td class="mono">darwin-arm64</td>
+                <td class="dim">6.1 MB</td>
+              </tr>
+              <tr>
+                <td class="name">slate@1.8.1</td>
+                <td><span class="badge muted">Paused</span></td>
+                <td class="mono">win32-x64</td>
+                <td class="dim">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </template>
+
+    <!-- Navigation states -->
+    <template id="navigation" data-name="Navigation · sidebar item states" data-w="640">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px 24px;
+          padding: 28px;
+        }
+        .cell {
+          display: grid;
+          gap: 8px;
+          justify-items: start;
+        }
+        .cap {
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-mono);
+          font-size: 10px;
+          line-height: 14px;
+        }
+        .item {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          width: 100%;
+          box-sizing: border-box;
+          padding: 6px 8px;
+          border-radius: var(--taste-radius-sm);
+          color: var(--taste-ink-soft);
+          font-size: 14px;
+          line-height: 20px;
+          text-decoration: none;
+          transition:
+            background-color 150ms var(--taste-ease),
+            color 150ms var(--taste-ease);
+        }
+        .item svg {
+          width: 16px;
+          height: 16px;
+          flex-shrink: 0;
+        }
+        .item:hover,
+        .item.is-hover {
+          background: color-mix(in srgb, var(--taste-muted) 70%, transparent);
+          color: var(--taste-ink);
+        }
+        .item:focus-visible,
+        .item.is-focus {
+          outline: 2px solid var(--taste-accent);
+          outline-offset: 2px;
+        }
+        .is-active {
+          background: var(--taste-active);
+          color: var(--taste-ink);
+          font-weight: 500;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .item {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="wrap">
+        <div class="cell">
+          <span class="cap">selected</span>
+          <a class="item is-active" href="#" aria-current="page">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2.5" y="4" width="11" height="9" rx="1.2" />
+              <path d="M2.5 7h11M6.2 4V2.8M9.8 4V2.8" />
+            </svg>
+            Bundles
+          </a>
+        </div>
+        <div class="cell">
+          <span class="cap">rest</span>
+          <a class="item" href="#">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 2.4l5 2.8-5 2.8-5-2.8 5-2.8zM3 8l5 2.8L13 8M3 10.8L8 13.6l5-2.8" />
+            </svg>
+            Packages
+          </a>
+        </div>
+        <div class="cell">
+          <span class="cap">hover</span>
+          <a class="item is-hover" href="#">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="8" cy="8" r="5.2" />
+              <circle cx="8" cy="8" r="1.8" />
+              <path d="M8 2.8v2M8 11.2v2M2.8 8h2M11.2 8h2" />
+            </svg>
+            Targets
+          </a>
+        </div>
+        <div class="cell">
+          <span class="cap">focus</span>
+          <a class="item is-focus" href="#">
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 5h10M3 8h10M3 11h10" />
+              <circle cx="5.5" cy="5" r="1.2" fill="var(--taste-ground)" />
+              <circle cx="10.5" cy="8" r="1.2" fill="var(--taste-ground)" />
+              <circle cx="6.5" cy="11" r="1.2" fill="var(--taste-ground)" />
+            </svg>
+            Settings
+          </a>
+        </div>
+      </div>
+    </template>
+
+    <!-- Code -->
+    <template id="code" data-name="Code · offline install command" data-w="640">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          padding: 28px;
+        }
+        h2 {
+          margin: 0 0 12px;
+          font-size: 14px;
+          line-height: 20px;
+          font-weight: 600;
+          letter-spacing: -0.025em;
+        }
+        pre {
+          margin: 0;
+          padding: 16px;
+          overflow-x: auto;
+          border: 1px solid var(--taste-line);
+          border-radius: var(--taste-radius);
+          background: var(--taste-card);
+          color: var(--taste-ink);
+          font: 400 12px/24px var(--taste-mono);
+        }
+      </style>
+      <div class="wrap">
+        <h2>Install offline</h2>
+        <pre><code>bun add --offline ./lumen-2.4.0-linux-x64.tgz</code></pre>
+      </div>
+    </template>
+
+    <!-- Application: empty state not present in the source -->
+    <template id="application" data-name="Application · empty bundle queue" data-w="560">
+      <style>
+        :host {
+          display: block;
+          background: var(--taste-ground);
+          color: var(--taste-ink);
+          font-family: var(--taste-sans);
+        }
+        .wrap {
+          padding: 28px;
+        }
+        .panel {
+          display: grid;
+          gap: 8px;
+          justify-items: start;
+          padding: 32px;
+          border: 1px solid var(--taste-line);
+          border-radius: var(--taste-radius);
+          background: var(--taste-card);
+        }
+        .mark {
+          display: grid;
+          place-items: center;
+          width: 38px;
+          height: 38px;
+          margin-bottom: 4px;
+          border: 1px solid var(--taste-line);
+          border-radius: var(--taste-radius);
+          background: var(--taste-ground);
+          color: var(--taste-accent);
+        }
+        .mark svg {
+          width: 20px;
+          height: 20px;
+        }
+        h2 {
+          margin: 0;
+          font-size: 18px;
+          line-height: 24px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+        }
+        p {
+          margin: 0;
+          max-width: 42ch;
+          color: var(--taste-ink-soft);
+          font-size: 14px;
+          line-height: 22px;
+        }
+        .actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          margin-top: 10px;
+        }
+        button {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          height: 36px;
+          padding: 0 16px;
+          border: 1px solid transparent;
+          border-radius: var(--taste-radius-sm);
+          font: 500 14px/1 var(--taste-sans);
+          cursor: pointer;
+          transition:
+            background-color 150ms var(--taste-ease),
+            color 150ms var(--taste-ease);
+        }
+        .primary {
+          background: var(--taste-accent);
+          color: #fff;
+          box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+        }
+        .primary:hover {
+          background: color-mix(in srgb, var(--taste-accent) 90%, transparent);
+        }
+        .ghost {
+          background: transparent;
+          color: var(--taste-ink);
+        }
+        .ghost:hover {
+          background: var(--taste-active);
+        }
+        button:focus-visible {
+          outline: none;
+          box-shadow: 0 0 0 3px color-mix(in srgb, var(--taste-accent) 50%, transparent);
+        }
+        .foot {
+          display: flex;
+          align-items: center;
+          gap: 7px;
+          margin-top: 8px;
+          color: var(--taste-ink-soft);
+          font-family: var(--taste-mono);
+          font-size: 11px;
+          line-height: 16px;
+        }
+        .dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--taste-success);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          button {
+            transition: none;
+          }
+        }
+      </style>
+      <div class="wrap">
+        <div class="panel">
+          <div class="mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 6.2L10 2.6l7 3.6v7.6L10 17.4l-7-3.6V6.2z" />
+              <path d="M3 6.2l7 3.7 7-3.7M10 9.9v7.5" />
+            </svg>
+          </div>
+          <h2>No bundles yet</h2>
+          <p>
+            Resolve a package reference and this workspace will collect the dependency tree into one
+            offline archive.
+          </p>
+          <div class="actions">
+            <button class="primary" type="button">Create bundle</button>
+            <button class="ghost" type="button">Read the guide</button>
+          </div>
+          <div class="foot">
+            <span class="dot"></span>linux-x64 · Node 22.x · ready when you are
+          </div>
+        </div>
+      </div>
+    </template>
+  </body>
+</html>

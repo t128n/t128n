@@ -1,0 +1,119 @@
+---
+import Base from "@/layouts/base.astro";
+import { Badge } from "@/components/ui/badge";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
+
+export const title = "Design system";
+export const description = "shadcn/ui with the t128n theme applied to an app workspace.";
+---
+
+<Base title={title} description={description} noindex>
+  <div class="max-w-5xl">
+    <header class="flex max-w-5xl flex-wrap items-start justify-between gap-4">
+      <div class="max-w-[60ch]">
+        <h1 class="text-2xl font-semibold tracking-tight">Projects</h1>
+        <p class="mt-2 text-sm leading-6 text-muted-foreground">
+          App specimen using the same shadcn/ui components and t128n tokens as the site.
+        </p>
+      </div>
+      <a
+        class={buttonVariants({ variant: "outline", size: "sm" })}
+        href="/design/packy/">Open Packy workspace <span aria-hidden="true">→</span></a
+      >
+    </header>
+
+    <div class="mt-6 flex flex-wrap items-center gap-2">
+      <Input
+        type="search"
+        className="w-full max-w-xs"
+        placeholder="Search projects…"
+        aria-label="Search projects"
+      />
+      <Select className="w-40" aria-label="Status">
+        <option>All statuses</option>
+        <option>Active</option>
+        <option>Paused</option>
+      </Select>
+      <Button variant="outline" type="button">Filter</Button>
+      <div class="flex-1"></div>
+      <Button type="button">New project</Button>
+    </div>
+
+    <div class="mt-4 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div class="overflow-hidden rounded-lg border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Project</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Team</TableHead>
+              <TableHead className="text-right">Updated</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell className="font-medium">Atlas</TableCell>
+              <TableCell><Badge variant="success">Active</Badge></TableCell>
+              <TableCell>Platform</TableCell>
+              <TableCell className="text-right">Today</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="font-medium">Beacon</TableCell>
+              <TableCell><Badge variant="warning">Review</Badge></TableCell>
+              <TableCell>Data</TableCell>
+              <TableCell className="text-right">Yesterday</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="font-medium">Canvas</TableCell>
+              <TableCell><Badge variant="muted">Paused</Badge></TableCell>
+              <TableCell>Design</TableCell>
+              <TableCell className="text-right">Dec 4</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
+
+      <form class="grid content-start gap-4" onsubmit="return false">
+        <div>
+          <h2 class="text-sm font-semibold tracking-tight">Project settings</h2>
+          <p class="mt-1 text-xs leading-5 text-muted-foreground">
+            Standard labels, fields, select, and actions.
+          </p>
+        </div>
+        <div class="grid gap-2">
+          <Label htmlFor="demo-name">Project name</Label>
+          <Input id="demo-name" defaultValue="Atlas" />
+          <p class="text-xs text-muted-foreground">Shown in navigation.</p>
+        </div>
+        <div class="grid gap-2">
+          <Label htmlFor="demo-env">Environment</Label>
+          <Select id="demo-env" defaultValue="Production">
+            <option>Production</option>
+            <option>Staging</option>
+            <option>Preview</option>
+          </Select>
+        </div>
+        <div class="grid gap-2">
+          <Label htmlFor="demo-note">Note</Label>
+          <Textarea id="demo-note" rows={3} defaultValue="Weekly sync moved to Thursday." />
+        </div>
+        <div class="flex justify-end gap-2">
+          <Button variant="ghost" type="button">Cancel</Button>
+          <Button type="button">Save changes</Button>
+        </div>
+      </form>
+    </div>
+  </div>
+</Base>

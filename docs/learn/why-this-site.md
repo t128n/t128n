@@ -16,7 +16,7 @@ The site solves this with a static build from files in the repository. The writi
 Three constraints shape the rest of the docs.
 
 - **Static output.** Every page is generated at build time. There is no server and no runtime database.
-- **Semantic HTML.** Pages use elements for their meaning. Styling comes from [open.css](./design.md#opencss), not from utility classes.
+- **Semantic HTML.** Pages use elements for their meaning. Styling comes from [Tailwind CSS and shadcn/ui](./design.md#component-layer) with the local theme tokens, not from a bespoke component system.
 - **Content in the repository.** A post is a file under version control. Publishing is a commit.
 
 ## The site identity
@@ -38,4 +38,4 @@ The object is described in [the `site` entry](../reference/site.md#site). It is 
 - [Pages and layouts](./pages-and-layouts.md) explains the HTML shell and metadata.
 - [Discovery](./discovery.md) explains the feeds and files that describe the site.
 - [Glyphs](./glyphs.md) explains the wordmark typeface.
-- [Design](./design.md) explains the terminal grid and theming.
+- [Design](./design.md) explains the local design system, app primitives, and theming.

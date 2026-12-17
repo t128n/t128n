@@ -1,8 +1,0 @@
----
-import { toSvg } from "@/lib/glyphs";
-
-// Decorative: the wordmark repeats the adjacent page title or link label.
-const svg = toSvg("t128n").replace("<svg", '<svg aria-hidden="true"');
----
-
-<Fragment set:html={svg} />

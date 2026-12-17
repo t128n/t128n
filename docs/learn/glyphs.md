@@ -7,7 +7,7 @@ order: 50
 
 ## The problem
 
-A wordmark is an image until it has to change. The site needs the `t128n` mark in the header, large on the landing page, and as an SVG the reader can copy. Three copies of one drawing drift.
+A wordmark is an image until it has to change. The glyphs page needs the `t128n` mark as an editable SVG the reader can copy, preview, or download. A single drawing source keeps every copy aligned.
 
 ## The glyph grid
 
@@ -59,7 +59,7 @@ import { toSvg } from "@/lib/glyphs";
 const svg: string = toSvg("t128n", { color: "#ffffff", cell: 16, shadow: true });
 ```
 
-[`SvgOptions`](../reference/glyphs.md#svgoptions) types the options. The wordmark component renders through [`toSvg`](../reference/glyphs.md#tosvg) too, so the header and the landing page use the same drawing.
+[`SvgOptions`](../reference/glyphs.md#svgoptions) types the options. The glyphs page renders previews and glyph keys through [`toSvg`](../reference/glyphs.md#tosvg), so every drawing uses the same code path.
 
 ## The glyph editor
 
@@ -78,5 +78,5 @@ mount();
 
 ## What it unlocks
 
-- [Design](./design.md) sets the size the wordmark occupies.
+- [Design](./design.md) describes the shadcn/ui component layer and theme.
 - [Reference](../reference/glyphs.md) lists every export of the module.

@@ -4,6 +4,8 @@ import { site } from "@/lib/site";
 const year = new Date().getFullYear();
 ---
 
-<footer>
-  <p>© {year} {site.author} · {site.title}</p>
+<footer class="py-6">
+  <div class="mx-auto w-full max-w-5xl px-5 text-xs text-muted-foreground sm:px-6">
+    <p>© {year} {site.author}</p>
+  </div>
 </footer>

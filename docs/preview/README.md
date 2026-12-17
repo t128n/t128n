@@ -1,8 +1,9 @@
 # Preview screenshots
 
-Screenshots of the production build used in the redesign pull request.
+Screenshots of the production build in the current shadcn/ui-based theme (light).
 
 - Desktop viewport: 1440 × 1000
 - Mobile viewport: 390 × 844
 
-The blog index shows its empty state because no articles are published.
+Includes the unlisted Packy app previews (`/design/packy/` and
+`/design/packy/bundle/`) rendered with the same shadcn components and theme.
