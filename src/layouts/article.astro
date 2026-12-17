@@ -38,38 +38,29 @@ const schema = {
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <nav aria-label="Breadcrumb">
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li aria-current="page">{title}</li>
-    </ul>
-  </nav>
-
-  <article>
-    <hgroup>
-      <h1>{title}</h1>
-      <p>
-        <small>
-          Published{" "}
-          <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
-          {updatedAt && (
+  <article class="max-w-[68ch]">
+    <header>
+      <h1 class="max-w-[40rem] text-3xl leading-9 font-semibold tracking-tight">{title}</h1>
+      <p class="mt-3 font-mono text-[11px] text-muted-foreground">
+        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+        {
+          updatedAt && (
             <>
               {" · "}Updated{" "}
               <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time>
             </>
-          )}
-        </small>
+          )
+        }
       </p>
-      {description && <p>{description}</p>}
-    </hgroup>
+      {description && <p class="mt-4 max-w-[60ch] text-base leading-6 text-muted-foreground">{description}</p>}
+    </header>
 
-    <hr />
+    <div class="prose mt-8 text-base">
+      <slot />
+    </div>
 
-    <slot />
-
-    <footer>
-      <a href="/blog/">← All posts</a>
+    <footer class="mt-10 text-sm">
+      <a class="text-muted-foreground transition-colors hover:text-foreground" href="/blog/">← All posts</a>
     </footer>
   </article>
 </Base>

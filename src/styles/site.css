@@ -1,212 +1,170 @@
-/*
- * Site-specific overrides layered on top of open.css.
- * open.css lives in @layer open, so un-layered rules here take precedence.
- */
-
-.skip-link {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  z-index: 10;
-  padding: 0 var(--open-cell-w);
-  background: var(--open-bg-panel);
-  color: var(--open-text-strong);
-}
-
-.skip-link:not(:focus-visible) {
-  clip-path: inset(50%);
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-/* Shiki emits light inline styles and --shiki-dark* variables.
- * Match open.css's scheme rules: dark by default, light via OS preference
- * unless [data-theme] overrides it. */
-.astro-code,
-.astro-code span {
-  color: var(--shiki-dark) !important;
-  background-color: transparent !important;
-  font-style: var(--shiki-dark-font-style) !important;
-  font-weight: var(--shiki-dark-font-weight) !important;
-  text-decoration: var(--shiki-dark-text-decoration) !important;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .astro-code,
-  :root:not([data-theme="dark"]) .astro-code span {
-    color: revert-layer !important;
-    background-color: transparent !important;
-    font-style: revert-layer !important;
-    font-weight: revert-layer !important;
-    text-decoration: revert-layer !important;
-  }
-}
-
-[data-theme="light"] .astro-code,
-[data-theme="light"] .astro-code span {
-  color: revert-layer !important;
-  background-color: transparent !important;
-  font-style: revert-layer !important;
-  font-weight: revert-layer !important;
-  text-decoration: revert-layer !important;
-}
+/* Site-specific pieces that stay outside Tailwind utility markup. */
 
 pre.astro-code {
-  background-color: var(--open-bg-panel) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--muted) !important;
 }
 
-/* Bare landing page layout (index) */
-body.bare {
-  padding-block: calc(var(--open-cell-h) * 3);
+/* Markdown article flow */
+.prose {
+  max-width: 68ch;
 }
 
-body.bare > main {
-  flex: 0 1 auto;
-  padding-block: 0;
+.prose > * + * {
+  margin-top: 1rem;
 }
 
-.sr-only {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.prose p {
+  line-height: 1.75;
 }
 
-.wordmark {
-  display: block;
-  margin-block: 0 calc(var(--open-cell-h) * 1.5);
-  color: var(--open-text-strong);
+.prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-.wordmark::before {
-  content: none;
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
-.wordmark svg {
-  inline-size: auto;
-  block-size: calc(var(--open-cell-h) * 1.75);
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
 }
 
-.header-wordmark {
-  display: inline-flex;
-  align-items: center;
-  color: var(--open-text-strong);
+.prose ul {
+  list-style: disc;
 }
 
-.header-wordmark svg {
-  inline-size: auto;
-  block-size: calc(var(--open-cell-h) * 0.65);
+.prose ol {
+  list-style: decimal;
 }
 
-body.bare ul.bare-links {
-  list-style: none;
-  padding-inline-start: 0;
+.prose li + li {
+  margin-top: 0.35rem;
 }
 
-.bare-rule {
-  position: relative;
-  inline-size: 11ch;
-  block-size: 2px;
-  margin-block: calc(var(--open-cell-h) * 1.5);
-  border: 0;
-  background: var(--open-text-strong);
+.prose li > p {
+  margin: 0;
 }
 
-.bare-rule::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 2px;
-  inset-inline-start: 6ch;
-  inline-size: 1ch;
-  block-size: 4px;
-  background: var(--open-text-strong);
+.prose blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+  color: var(--muted-foreground);
 }
 
-.bare-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--open-cell-w);
-  margin-block-start: calc(var(--open-cell-h) * 1.5);
-  color: var(--open-text-muted);
+.prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.875em;
 }
 
-.bare-meta .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  color: var(--open-text-muted);
-}
-
-.bare-meta .theme-toggle::before,
-.bare-meta .theme-toggle::after {
-  content: none;
-}
-
-.bare-meta .theme-toggle:hover {
-  color: var(--open-text-strong);
-  background: none;
-}
-
-.bare-meta .icon-link {
-  display: inline-flex;
-  align-items: center;
-  color: var(--open-text-muted);
-}
-
-.bare-meta .icon-link:hover {
-  color: var(--open-text-strong);
-  text-decoration: none;
-}
-
-/* Glyphs page (unlisted) */
-.glyph-preview {
+.prose pre {
+  margin-block: 1.5rem;
+  padding: 1rem 1.25rem;
   overflow-x: auto;
-  padding-block: var(--open-cell-h);
-  color: var(--open-text-strong);
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
-.glyph-preview svg {
-  display: block;
-  inline-size: auto;
-  max-inline-size: none;
-  block-size: calc(var(--open-cell-h) * 3);
+.prose pre code {
+  font-family: var(--font-mono);
 }
 
-.glyph-warning {
-  color: var(--open-warning);
+.prose img {
+  border-radius: var(--radius);
 }
 
-.glyph-table {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--open-cell-h) calc(var(--open-cell-w) * 2);
-  padding-inline-start: 0;
-  list-style: none;
-}
-
+/* Glyph editor (unlisted tool) */
 .glyph-key {
   display: grid;
+  min-width: 3rem;
+  height: auto;
   justify-items: center;
-  gap: calc(var(--open-cell-h) / 2);
-  min-inline-size: calc(var(--open-cell-w) * 8);
-  color: var(--open-text-strong);
+  gap: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  cursor: pointer;
+  transition: background-color 140ms ease;
 }
 
-.glyph-key::before,
-.glyph-key::after {
-  content: none;
+.glyph-key:hover {
+  background: var(--accent);
 }
 
 .glyph-key svg {
   display: block;
-  inline-size: auto;
-  block-size: var(--open-cell-h);
+  width: auto;
+  height: 1rem;
 }
 
 .glyph-key small {
-  color: var(--open-text-muted);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+#glyph-form input[type="text"],
+#glyph-form input[type="number"] {
+  height: 2rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  font-size: 0.8125rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+#glyph-form input[type="text"] {
+  width: 14rem;
+}
+
+#glyph-form input[type="number"] {
+  width: 5rem;
+}
+
+#glyph-form input[type="color"] {
+  width: 2rem;
+  height: 2rem;
+  padding: 2px;
+  border: 1px solid var(--input);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  cursor: pointer;
+}
+
+#glyph-form input[type="checkbox"] {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  accent-color: var(--brand);
+}
+
+#glyph-form input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+#glyph-preview {
+  display: flex;
+  overflow-x: auto;
+  padding-block: 1rem;
+  color: var(--foreground);
+}
+
+#glyph-preview svg {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 3rem;
 }

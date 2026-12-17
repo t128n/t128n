@@ -1,8 +1,9 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "@/layouts/base.astro";
+import PostList from "@/components/post-list.astro";
 import { site } from "@/lib/site";
-import { formatDate, postUrl, publishedPosts } from "@/lib/posts";
+import { publishedPosts } from "@/lib/posts";
 
 export const title = site.blog.title;
 export const description = site.blog.description;
@@ -11,38 +12,12 @@ const posts = publishedPosts(await getCollection("blog"));
 ---
 
 <Base title={title} description={description}>
-  <h1>blog</h1>
-  <p>{description}</p>
+  <div class="max-w-[44rem]">
+    <header class="mb-4">
+      <h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
+      <p class="mt-2 max-w-[56ch] text-sm leading-6 text-muted-foreground">{description}</p>
+    </header>
 
-  {posts.length === 0 ? (
-    <p><small>No posts yet.</small></p>
-  ) : (
-    <table>
-      <thead>
-        <tr>
-          <th scope="col">Date</th>
-          <th scope="col">Post</th>
-        </tr>
-      </thead>
-      <tbody>
-        {posts.map((post) => (
-          <tr>
-            <td>
-              <small>
-                <time datetime={post.data.publishedAt.toISOString()}>
-                  {formatDate(post.data.publishedAt, "medium")}
-                </time>
-              </small>
-            </td>
-            <td>
-              <a href={postUrl(post)}>{post.data.title}</a>
-              {post.data.description && (
-                <div><small>{post.data.description}</small></div>
-              )}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  )}
+    {posts.length === 0 ? <p class="text-sm text-muted-foreground">No posts yet.</p> : <PostList posts={posts} />}
+  </div>
 </Base>

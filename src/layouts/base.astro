@@ -1,4 +1,7 @@
 ---
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "@/styles/global.css";
 import "@/styles/site.css";
 
 import Header from "@/components/header.astro";
@@ -13,7 +16,6 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   noindex?: boolean;
-  bare?: boolean;
 }
 
 const {
@@ -23,7 +25,6 @@ const {
   publishedTime,
   modifiedTime,
   noindex = false,
-  bare = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
@@ -40,8 +41,7 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="theme-color" content="#fbfbfb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#faf9f6" />
 
     {description && <meta name="description" content={description} />}
     <meta name="author" content={site.author} />
@@ -75,16 +75,19 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
     <link rel="me" href={site.social.bluesky} />
     <link rel="me" href={site.social.email} />
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/t128n/open.css@cdde3b527645e1369135d220e0bd515dc6eb81a5/open.css" />
-
     <slot name="head" />
   </head>
-  <body class:list={[{ bare }]}>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    {!bare && <Header />}
-    <main id="main-content" tabindex="-1">
-      <slot />
+  <body class="flex min-h-screen flex-col">
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow-sm"
+      href="#main-content">Skip to content</a
+    >
+    <Header />
+    <main id="main-content" tabindex="-1" class="flex-1 py-10 outline-none">
+      <div class="mx-auto w-full max-w-5xl px-5 sm:px-6">
+        <slot />
+      </div>
     </main>
-    {!bare && <Footer />}
+    <Footer />
   </body>
 </html>

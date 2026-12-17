@@ -1,0 +1,106 @@
+---
+import PackyShell from "@/components/packy-shell.astro";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+const packages = [
+  { name: "react", version: "19.0.0", license: "MIT", size: "132 KB" },
+  { name: "scheduler", version: "0.25.0", license: "MIT", size: "28 KB" },
+  { name: "loose-envify", version: "1.4.0", license: "MIT", size: "6 KB" },
+  { name: "js-tokens", version: "4.0.0", license: "MIT", size: "9 KB" },
+  { name: "react-dom", version: "19.0.0", license: "MIT", size: "3.6 MB" },
+];
+
+const details = [
+  { label: "Filename", value: "react-19.0.0-linux-x64.tgz" },
+  { label: "Target", value: "linux-x64" },
+  { label: "Node", value: "22.x" },
+  { label: "Integrity", value: "sha256-9f3c1c0a…8f9" },
+];
+---
+
+<PackyShell
+  title="react@19.0.0 bundle"
+  description="Packy bundle detail preview."
+  active="bundle"
+>
+  <div class="max-w-3xl">
+    <a
+      class="text-xs font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
+      href="/design/packy/"
+    >
+      ← Bundles
+    </a>
+
+    <div class="mt-4 flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-2xl font-semibold tracking-tight">react@19.0.0</h1>
+          <Badge variant="success">Ready</Badge>
+        </div>
+        <p class="mt-2 text-sm text-muted-foreground">
+          Built Dec 17, 2026 · linux-x64 · 5 packages · 3.8 MB
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button type="button" variant="outline">Copy command</Button>
+        <Button type="button">Download .tgz</Button>
+      </div>
+    </div>
+
+    <section class="mt-8" aria-labelledby="install-title">
+      <h2 id="install-title" class="text-sm font-semibold tracking-tight">Install offline</h2>
+      <pre class="mt-3 overflow-x-auto rounded-lg border bg-card p-4 font-mono text-xs leading-6"><code>npm install --offline ./react-19.0.0-linux-x64.tgz</code></pre>
+    </section>
+
+    <section class="mt-8" aria-labelledby="packages-title">
+      <h2 id="packages-title" class="text-sm font-semibold tracking-tight">Included packages</h2>
+      <div class="mt-3 overflow-hidden rounded-lg border bg-card">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Package</TableHead>
+              <TableHead>Version</TableHead>
+              <TableHead>License</TableHead>
+              <TableHead className="text-right">Size</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {
+              packages.map((pkg) => (
+                <TableRow>
+                  <TableCell className="font-medium">{pkg.name}</TableCell>
+                  <TableCell className="font-mono text-xs">{pkg.version}</TableCell>
+                  <TableCell className="text-muted-foreground">{pkg.license}</TableCell>
+                  <TableCell className="text-right text-muted-foreground">{pkg.size}</TableCell>
+                </TableRow>
+              ))
+            }
+          </TableBody>
+        </Table>
+      </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="details-title">
+      <h2 id="details-title" class="text-sm font-semibold tracking-tight">Bundle details</h2>
+      <dl class="mt-3 grid gap-6 sm:grid-cols-2">
+        {
+          details.map((item) => (
+            <div class="grid gap-1 text-xs">
+              <dt class="text-muted-foreground">{item.label}</dt>
+              <dd class="font-mono break-all">{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</PackyShell>

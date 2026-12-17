@@ -1,0 +1,97 @@
+---
+import { Boxes, Layers, Package, Search, Settings, Target } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import BaseLayout from "@/layouts/app-preview.astro";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  active?: "bundles" | "bundle";
+  title: string;
+  description?: string;
+}
+
+const { active = "bundles", title, description } = Astro.props;
+
+const navItem = (isActive: boolean) =>
+  cn(
+    "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors",
+    isActive
+      ? "bg-accent font-medium text-foreground"
+      : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+  );
+const breadcrumb =
+  active === "bundle" ? ["Bundles", "react@19.0.0"] : ["Bundles"];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="flex min-h-screen">
+    <aside class="hidden w-56 shrink-0 flex-col border-r bg-muted/40 md:flex">
+      <a class="flex h-14 items-center gap-2 px-4" href="/design/packy/">
+        <span class="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+          <Package className="size-3.5" />
+        </span>
+        <span class="text-sm font-semibold tracking-tight">packy</span>
+      </a>
+
+      <nav class="flex flex-1 flex-col gap-1 px-2.5 py-2 text-sm" aria-label="Packy preview">
+        <a class={navItem(true)} href="/design/packy/">
+          <Boxes className="size-4" />
+          Bundles
+        </a>
+        <a class={navItem(false)} href="#">
+          <Layers className="size-4" />
+          Packages
+        </a>
+        <a class={navItem(false)} href="#">
+          <Target className="size-4" />
+          Targets
+        </a>
+        <a class={cn(navItem(false), "mt-auto")} href="#">
+          <Settings className="size-4" />
+          Settings
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+      <header class="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
+        <div class="flex items-center gap-2 md:hidden">
+          <span class="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <Package className="size-3.5" />
+          </span>
+          <span class="text-sm font-semibold tracking-tight">packy</span>
+        </div>
+        <div class="hidden items-center gap-1.5 text-sm text-muted-foreground md:flex">
+          {
+            breadcrumb.map((item, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true">/</span>}
+                <span class={index === breadcrumb.length - 1 ? "text-foreground" : undefined}>
+                  {item}
+                </span>
+              </>
+            ))
+          }
+        </div>
+        <div class="relative">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
+            aria-hidden="true"
+          />
+          <Input
+            type="search"
+            className="h-8 w-40 pl-8 text-xs sm:w-56"
+            placeholder="Search bundles…"
+            aria-label="Search bundles"
+          />
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <div class="mx-auto max-w-5xl">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,33 +1,65 @@
 ---
 title: Design
-description: The semantic HTML, terminal grid, themes, and the small layer of site-specific CSS.
+description: The shadcn/ui component layer, Tailwind theme tokens, app primitives, and reading styles.
 section: Learn
 order: 60
 ---
 
-## Semantic HTML
+## Component layer
 
-Pages use elements for their meaning: `header`, `nav`, `main`, `article`, `footer`, `table`, `hgroup`. There are no utility classes and no component classes in markup.
+The site uses shadcn/ui with Tailwind CSS v4. Components live in
+`src/components/ui` as source files that can be edited directly: `button`,
+`card`, `badge`, `input`, `textarea`, `label`, `select`, and `table`.
 
-The benefit is that a page reads correctly without CSS, and the stylesheet targets elements rather than a class vocabulary that has to be learned.
+`components.json` records the shadcn CLI configuration. Astro renders React
+components statically through `@astrojs/react`, so pages stay static HTML with
+no client JavaScript unless an interactive script is added explicitly.
 
-## open.css
+Astro pages use native elements, Tailwind utilities, shadcn components, and
+`buttonVariants` for links styled as buttons. Shared pieces such as the header,
+footer, and writing list stay as Astro components.
 
-All base styling comes from [open.css](https://github.com/t128n/open.css), loaded from jsDelivr in the base layout. It supplies the terminal window frame, the monospace type scale, the `1ch` by `1.5rem` cell grid, the 1px rules, and the navigation, table, and pane styles.
+## Theme
 
-`src/styles/site.css` is the only local stylesheet. It handles the skip link, the Shiki theme switch, the bare landing page, the wordmark sizing, and the glyphs page. Anything that belongs to the design system goes into open.css, not into this repo.
+`src/styles/global.css` imports Tailwind and defines the customized shadcn
+theme:
 
-## Themes
+- shadcn semantic variables in `:root`: warm off-white `--background`, slightly
+  lighter `--card`, warm near-black `--foreground`, muted surfaces, border,
+  input, primary, and ring.
+- t128n custom tokens layered on top: `--brand`, `--brand-soft`, `--success`,
+  `--success-soft`, `--warning`, and `--warning-soft`.
+- `@theme inline` maps those variables to Tailwind utilities such as
+  `bg-background`, `text-muted-foreground`, `border-border`, `bg-primary`, and
+  `text-brand`.
+- Font families use locally bundled Instrument Sans Variable for UI and
+  JetBrains Mono Variable for metadata and code.
 
-The site is dark by default and follows `prefers-color-scheme: light` automatically. The landing page adds a toggle that sets `data-theme` on the document element; open.css reads that attribute together with the media query.
+The customized theme differs from stock shadcn through its warm off-white
+background, typefaces, warm neutral borders, `0.5rem` radii, and cobalt
+primary. It is light-only for now; a dark scheme can be added later by adding
+`.dark` token overrides without rewriting components.
 
-Shiki emits both a light and a dark theme. `site.css` points code blocks at the dark variables by default and switches them when the document is light, so code follows the page.
+## App translation
 
-## Layout
+`/design/` is an unlisted, no-index app workspace specimen using the same
+`Button`, `Badge`, `Input`, `Select`, `Textarea`, `Table`, and label primitives
+without adding card wrappers around the site's content. `/design/packy/` and
+`/design/packy/bundle/` show those primitives in a sidebar app shell for
+Packy, including navigation, table, code block, and detail metadata. All three
+are excluded from the sitemap and share `src/components/ui` with the site
+pages. See [Pages and layouts](./pages-and-layouts.md#the-base-layout) for the
+shared shell.
 
-The body is the terminal window frame. The header and footer are full-bleed status bars, and `main` is the workspace between them. The landing page sets `bare` to drop the bars and centre the wordmark.
+## Reading flow
+
+`src/styles/site.css` holds only the pieces that do not belong in utility
+markup: Markdown `.prose` flow (measure, headings, lists, blockquotes, inline
+code, and code blocks), the Shiki code block background, and the glyph editor.
+The prose rules use the same CSS variables as the shadcn theme.
 
 ## What it unlocks
 
-- [Glyphs](./glyphs.md) produces the wordmark that the layout sizes.
-- [Pages and layouts](./pages-and-layouts.md) renders the elements this system styles.
+- [Glyphs](./glyphs.md) renders the wordmark typeface using the theme buttons.
+- [Pages and layouts](./pages-and-layouts.md) renders the shell and pages this
+  system styles.

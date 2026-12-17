@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  --background: #faf9f6;
+  --foreground: #1b1a17;
+  --card: #fdfcfa;
+  --card-foreground: #1b1a17;
+  --popover: #fdfcfa;
+  --popover-foreground: #1b1a17;
+  --primary: #2f54eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f0ea;
+  --secondary-foreground: #24231f;
+  --muted: #f3f1eb;
+  --muted-foreground: #706c64;
+  --accent: #efece5;
+  --accent-foreground: #1b1a17;
+  --destructive: #c0392b;
+  --destructive-foreground: #ffffff;
+  --border: #e6e2da;
+  --input: #dcd8cf;
+  --ring: #2f54eb;
+
+  /* Personal brand accents layered on the shadcn tokens. */
+  --brand: #2f54eb;
+  --brand-foreground: #ffffff;
+  --brand-soft: #edf0ff;
+  --success: #18794e;
+  --success-soft: #eaf5ee;
+  --warning: #9a5a08;
+  --warning-soft: #fbf2e2;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+}

@@ -23,13 +23,28 @@ const paths = posts.map((post) => ({ params: { slug: postSlug(post) } }));
 
 ## The base layout
 
-`src/layouts/base.astro` is the HTML shell. It renders the document head, the skip link, the header, the footer, and the main landmark.
+`src/layouts/base.astro` is the HTML shell. It loads the design system and site stylesheets, renders the document head, the skip link, the header, the main landmark with its content column, and the footer.
 
-It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noindex`, and `bare`. The `bare` option drops the header and footer for the landing page.
+It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page uses the same header and footer shell.
+
+## Shared components
+
+`src/components/header.astro` renders the minimal header: only the
+`t128n.dev` brand linking home, with no border or navigation items.
+`src/components/footer.astro` renders the copyright line.
+`src/components/post-list.astro` renders the plain hoverable writing rows used
+on the homepage and blog index without card wrappers or a section heading.
+
+`src/pages/design.astro` renders the unlisted app workspace specimen and
+imports the shadcn primitives from `src/components/ui`. The unlisted Packy
+preview screens use `src/layouts/app-preview.astro` and
+`src/components/packy-shell.astro` for a focused sidebar app shell with warm
+off-white tokens. All `/design/` routes and `/glyphs/` are excluded from the
+sitemap.
 
 ## Article metadata
 
-`src/layouts/article.astro` wraps a post. It renders a breadcrumb, the title and dates, the body, and a back link.
+`src/layouts/article.astro` wraps a post. It renders the title, dates, optional description, the body inside `.prose`, and a back link.
 
 The layout also emits a `BlogPosting` JSON-LD block and the Open Graph article timestamps. Both read from the post frontmatter, so metadata cannot drift from the visible page.
 
@@ -55,4 +70,4 @@ const jpeg: Uint8Array = await renderOgImage({
 ## What it unlocks
 
 - [Discovery](./discovery.md) reuses the same metadata for feeds.
-- [Design](./design.md) supplies the classes the layouts rely on.
+- [Design](./design.md) supplies the layout and reading styles the pages rely on.

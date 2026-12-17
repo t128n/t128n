@@ -1,0 +1,40 @@
+---
+import type { BlogPost } from "@/lib/posts";
+import { formatDate, postUrl } from "@/lib/posts";
+
+interface Props {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="grid gap-1">
+  {
+    posts.map((post) => (
+      <li>
+        <a
+          class="group -mx-3 flex items-start justify-between gap-4 rounded-md px-3 py-3 transition-colors hover:bg-muted/70"
+          href={postUrl(post)}
+        >
+          <span class="min-w-0">
+            <span class="block text-sm font-medium tracking-tight text-foreground transition-colors group-hover:text-brand">
+              {post.data.title}
+            </span>
+            {post.data.description && (
+              <span class="mt-1 block max-w-[58ch] text-xs leading-5 text-muted-foreground">
+                {post.data.description}
+              </span>
+            )}
+          </span>
+          <time
+            class="shrink-0 pt-0.5 font-mono text-[11px] text-muted-foreground"
+            datetime={post.data.publishedAt.toISOString()}
+          >
+            {formatDate(post.data.publishedAt, "medium")}
+          </time>
+        </a>
+      </li>
+    ))
+  }
+</ol>
