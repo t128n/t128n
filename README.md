@@ -6,7 +6,6 @@
 
 Connect
 
-&nbsp;&nbsp;&nbsp;&nbsp; [t128n.dev](https://t128n.dev) <br/>
-&nbsp;&nbsp;&nbsp;&nbsp; [@t128n.dev](https://t128n.dev/go/bsky)
+&nbsp;&nbsp;&nbsp;&nbsp; [t128n.dev](https://t128n.dev)
 
 </samp>

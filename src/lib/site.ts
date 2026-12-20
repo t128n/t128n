@@ -4,7 +4,7 @@ interface SiteConfig {
   description: string;
   author: string;
   repo: string;
-  social: Record<"bluesky" | "github" | "email", string>;
+  social: Record<"github" | "email", string>;
   blog: {
     title: string;
     description: string;
@@ -19,7 +19,6 @@ export const site = {
   author: "Torben Haack",
   repo: "t128n/t128n",
   social: {
-    bluesky: "https://bsky.app/profile/t128n.dev",
     github: "https://github.com/t128n",
     email: "mailto:t128n@ipv4.8shield.net",
   },

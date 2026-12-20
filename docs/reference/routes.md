@@ -9,23 +9,22 @@ URLs come from the files in `src/pages/` and from the content collections. See [
 
 ## Pages
 
-| URL          | Source                           | Content                                    |
-| ------------ | -------------------------------- | ------------------------------------------ |
-| `/`          | `src/pages/index.astro`          | The landing page.                          |
-| `/blog/`     | `src/pages/blog/index.astro`     | Published posts, newest first.             |
-| `/blog/:id/` | `src/pages/blog/[...slug].astro` | One published post per collection entry.   |
-| `/glyphs/`   | `src/pages/glyphs.astro`         | The unlisted glyph editor, marked noindex. |
-| `/404/`      | `src/pages/404.astro`            | The not-found page, marked noindex.        |
+| URL          | Source                           | Content                                      |
+| ------------ | -------------------------------- | -------------------------------------------- |
+| `/`          | `src/pages/index.astro`          | The brand, intro, recent writing, and links. |
+| `/blog/`     | `src/pages/blog/index.astro`     | Published posts, newest first.               |
+| `/blog/:id/` | `src/pages/blog/[...slug].astro` | One published post per collection entry.     |
+| `/glyphs/`   | `src/pages/glyphs.astro`         | The unlisted glyph editor, marked noindex.   |
+| `/404/`      | `src/pages/404.astro`            | The not-found page, marked noindex.          |
 
 ## Redirects
 
-| URL          | Redirects to                         | Source                                 |
-| ------------ | ------------------------------------ | -------------------------------------- |
-| `/go/bsky`   | `http://mu.social/profile/t128n.dev` | `astro.config.ts`, `public/_redirects` |
-| `/writing`   | `/blog/`                             | `astro.config.ts`, `public/_redirects` |
-| `/writing/*` | the same slug under `/blog/`         | `astro.config.ts`, `public/_redirects` |
+| URL          | Redirects to                 | Source                                 |
+| ------------ | ---------------------------- | -------------------------------------- |
+| `/writing`   | `/blog/`                     | `astro.config.ts`, `public/_redirects` |
+| `/writing/*` | the same slug under `/blog/` | `astro.config.ts`, `public/_redirects` |
 
-The former writing index points at the blog. `astro.config.ts` registers the index redirect and a parameterised rule for nested paths, and the host-level wildcard in `public/_redirects` covers the same requests: the slug is kept, so `/writing/hello-world/` lands on `/blog/hello-world/`. The `/go/bsky` short link that the README uses redirects to the author's profile.
+The former writing index points at the blog. `astro.config.ts` registers the index redirect and a parameterised rule for nested paths, and the host-level wildcard in `public/_redirects` covers the same requests: the slug is kept, so `/writing/hello-world/` lands on `/blog/hello-world/`.
 
 ## Images
 

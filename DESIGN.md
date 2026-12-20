@@ -1,19 +1,18 @@
 # Design Notes
 
 `t128n.dev` is a small personal website and technical blog built with Astro,
-React, Tailwind CSS v4, and shadcn/ui components with a custom t128n theme.
+React, Tailwind CSS v4, and shadcn/ui components with the `@t128n` shadcn registry theme.
 
 ## Direction
 
-- Built on shadcn/ui instead of a bespoke component system: component source
-  lives in `src/components/ui` and can be adjusted as the site and future apps
-  grow.
-- Warm off-white background (`#faf9f6`), crisp Instrument Sans and JetBrains
-  Mono, warm neutral borders, `0.5rem` radii, and a restrained cobalt primary.
-- Quiet, product-grade clarity: whitespace first, minimal rules, no decorative
-  cards, pills, or filler metadata. Light theme only for now.
-- Every element earns its place: the app bar, writing card, article flow, and
-  form controls are all purposeful.
+- Theme and fonts come from the `@t128n` shadcn registry (the design
+  repository, `github.com/t128n/design`). The site consumes it; it does not
+  fork it.
+- Stock shadcn neutral, graphite only: no accent colour, near-black primary,
+  hairline rules, no shadows, no cards. Radius `0.3125rem`.
+- Geist Variable for text; Geist Mono only for `code`, `kbd`, `pre`, `samp`.
+- Light first. Dark is derived from the registry `.dark` tokens and follows the
+  system preference. There is no toggle.
 
 ## Foundation
 
@@ -21,52 +20,37 @@ React, Tailwind CSS v4, and shadcn/ui components with a custom t128n theme.
   HTML at build time.
 - Astro content collections for blog articles.
 - Tailwind CSS v4 via `@tailwindcss/vite`, configured in `astro.config.ts`.
-- shadcn/ui components in `src/components/ui/`: `button`, `card`, `badge`,
-  `input`, `textarea`, `label`, `select`, and `table`. `components.json`
-  records the shadcn CLI configuration for future additions.
-- `src/styles/global.css` imports Tailwind, maps shadcn CSS variables through
-  `@theme inline`, and defines the t128n theme tokens.
+- `components.json`: `style: base-nova`, `baseColor: neutral`, Base UI
+  primitives, registry `@t128n` (currently `http://localhost:5173/r/{name}.json`,
+  the design repository served by its `bun run registry:build && bun run dev`;
+  no public host yet).
+- `src/components/ui/button.tsx` is the only shadcn component installed.
+- `src/styles/global.css` holds the registry theme tokens. Do not hand-edit
+  them: change the registry, then run `bunx shadcn add @t128n/t128n`.
 - `src/styles/site.css` holds only pieces outside utility markup: Markdown
-  `.prose` flow, Shiki code block background, and the unlisted glyph editor.
-- Fonts are bundled locally through Fontsource: Instrument Sans Variable and
-  JetBrains Mono Variable.
+  `.prose` flow, Shiki code colours, and the unlisted glyph editor.
 - Markdown for articles, with MDX available when needed.
 
 ## Theme
 
-- shadcn semantic tokens are set in `:root` in `src/styles/global.css`: warm
-  off-white background (`#faf9f6`), slightly lighter card surfaces, warm
-  near-black foreground, warm neutral borders, muted surfaces, and `0.5rem`
-  base radius. Values mirror the `taste/t128n-dev` canvas.
-- Primary action color is the t128n cobalt (`#2f54eb`), with the same color
-  used for focus rings and small link accents. Success and warning badges use
-  custom soft tokens.
-- Shiki syntax highlighting uses the light theme inline colors; the site
-  stylesheet sets the code block background to the muted surface token.
-- There is no dark scheme or theme toggle at the moment.
+- Dark mode applies the `dark` class from `prefers-color-scheme` through a
+  small inline script in `src/layouts/base.astro`.
+- Shiki uses `github-light` and `github-dark` dual themes.
 
 ## Layout
 
-- Every page shares a minimal header: just the `t128n.dev` brand linking home,
-  with no border, navigation items, or separate Home link. Contact and feed
-  links live in the homepage profile; article pages have a back link.
-- The homepage is a compact two-column profile on desktop: name, introduction,
-  and plain contact links on the left; recent writing rows on the right with no
-  section heading, card wrapper, or divider rules. A small `All posts` link
-  sits below the rows.
-- The blog index is a single-column page header followed by plain writing rows.
-- Article pages show the title, date, optional description, `.prose` reading
-  flow, and a back link. There is no breadcrumb.
-- `/design/` is an unlisted no-index app workspace specimen using the same
-  components: toolbar input and select, bordered table, status badges, form
-  fields, and button variants.
-- `/design/packy/` and `/design/packy/bundle/` are unlisted screens showing the
-  same theme in a sidebar app shell for Packy: a focused bundles workspace and
-  a single-column bundle detail page with sidebar navigation, install command,
-  package table, and inline metadata.
-- Cards are reserved for places where a surface has a real boundary; the
-  personal site pages avoid them.
-- `/glyphs/` is an unlisted tool that uses the same tokens and button styling.
+- One narrow centred column (about 42rem).
+- Every page starts with a plain-text `t128n` brand linking home
+  (`src/components/header.astro`). No navigation bar and no footer.
+- Home (`/`): brand, one-paragraph intro, and an "Elsewhere" label with
+  GitHub and Email links. It does not list posts or link to `/blog/`.
+- Blog index (`/blog/`): "Writing" heading, description, and the post rows
+  (`src/components/post-list.astro`).
+- Article: "← Writing" back link, title, optional description, date line
+  (published and updated), hairline, then the `.prose` reading flow.
+- `/glyphs/` (unlisted tool) and `/404/` use the same tokens; glyphs uses the
+  stock shadcn `button`.
+- The component specimen lives in the design repository, not on this site.
 
 ## Content
 

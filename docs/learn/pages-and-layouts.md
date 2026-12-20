@@ -23,28 +23,20 @@ const paths = posts.map((post) => ({ params: { slug: postSlug(post) } }));
 
 ## The base layout
 
-`src/layouts/base.astro` is the HTML shell. It loads the design system and site stylesheets, renders the document head, the skip link, the header, the main landmark with its content column, and the footer.
+`src/layouts/base.astro` is the HTML shell. It loads the design system and site stylesheets, renders the document head, the skip link, the header, and the main landmark with its single narrow column (about 42rem). An inline script sets the `dark` class from `prefers-color-scheme`.
 
-It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page uses the same header and footer shell.
+It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page uses the same header; there is no footer.
 
 ## Shared components
 
-`src/components/header.astro` renders the minimal header: only the
-`t128n.dev` brand linking home, with no border or navigation items.
-`src/components/footer.astro` renders the copyright line.
-`src/components/post-list.astro` renders the plain hoverable writing rows used
-on the homepage and blog index without card wrappers or a section heading.
+`src/components/header.astro` renders the plain-text `t128n` brand linking home. There is no navigation bar.
+`src/components/post-list.astro` renders the hairline-separated writing rows (title left, date right) used on the homepage and the blog index.
 
-`src/pages/design.astro` renders the unlisted app workspace specimen and
-imports the shadcn primitives from `src/components/ui`. The unlisted Packy
-preview screens use `src/layouts/app-preview.astro` and
-`src/components/packy-shell.astro` for a focused sidebar app shell with warm
-off-white tokens. All `/design/` routes and `/glyphs/` are excluded from the
-sitemap.
+The homepage shows the brand, the site description, and an "Elsewhere" label with GitHub and Email links. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the hairline-separated post rows. `/glyphs/` uses the stock shadcn `button` from `src/components/ui/button.tsx` and is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 
-`src/layouts/article.astro` wraps a post. It renders the title, dates, optional description, the body inside `.prose`, and a back link.
+`src/layouts/article.astro` wraps a post. It renders the title, optional description, a date line, the body inside `.prose`, and a "← Writing" back link above the title. The date line shows published and updated dates, followed by a hairline.
 
 The layout also emits a `BlogPosting` JSON-LD block and the Open Graph article timestamps. Both read from the post frontmatter, so metadata cannot drift from the visible page.
 

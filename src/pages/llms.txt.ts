@@ -13,7 +13,6 @@ export async function GET(context: APIContext) {
     title: site.title,
     description: site.description,
     author: site.author,
-    bluesky: site.social.bluesky,
     github: site.social.github,
     url: origin,
     post_count: posts.length,
