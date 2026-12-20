@@ -2,7 +2,6 @@
 
 Name: {{ author }}
 Site: {{ host }}
-Bluesky: {{ bluesky }}
 GitHub: {{ github }}
 
 /* SITE */

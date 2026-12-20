@@ -18,7 +18,6 @@ On 2026-12-05, after cards 2, 3 and 6 landed, the suite was 35 tests in 6 files,
 ## Redirects and discovery
 
 - On 2026-12-05 the site used two redirect sources, with different roles: `public/_redirects` is what Cloudflare Pages applies, `astro.config.ts` is what dev and the static build's meta-refresh use. Both should agree on semantics. Cloudflare supports one splat and `:splat` in the destination; ordering matters, so exact rules come before wildcards.
-- `/go/bsky` is a README short link: 301 to `http://mu.social/profile/t128n.dev`.
 - `/writing/*` → `/blog/:splat/` (slug preserved). Astro registers the dynamic redirect for dev; production uses the host rule.
 - The sitemap filter compares pathnames exactly (`/404/`, `/glyphs/`), not URL suffixes.
 - OG route keys come from `ogSlug(pathname)`; `collectOgPages` throws on a collision at build time. A page needs an OG image only if it exports `title`.

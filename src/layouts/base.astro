@@ -1,11 +1,8 @@
 ---
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/jetbrains-mono";
 import "@/styles/global.css";
 import "@/styles/site.css";
 
 import Header from "@/components/header.astro";
-import Footer from "@/components/footer.astro";
 import { ogSlug } from "@/lib/og";
 import { site } from "@/lib/site";
 
@@ -41,7 +38,15 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      const scheme = matchMedia("(prefers-color-scheme: dark)");
+      const apply = () => document.documentElement.classList.toggle("dark", scheme.matches);
+      apply();
+      scheme.addEventListener("change", apply);
+    </script>
 
     {description && <meta name="description" content={description} />}
     <meta name="author" content={site.author} />
@@ -72,22 +77,20 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="me" href={site.social.github} />
-    <link rel="me" href={site.social.bluesky} />
     <link rel="me" href={site.social.email} />
 
     <slot name="head" />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="antialiased">
     <a
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:shadow-sm"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
       href="#main-content">Skip to content</a
     >
-    <Header />
-    <main id="main-content" tabindex="-1" class="flex-1 py-10 outline-none">
-      <div class="mx-auto w-full max-w-5xl px-5 sm:px-6">
+    <div class="mx-auto w-full max-w-2xl px-6 py-10 sm:py-14">
+      <Header />
+      <main id="main-content" tabindex="-1" class="mt-10 outline-none">
         <slot />
-      </div>
-    </main>
-    <Footer />
+      </main>
+    </div>
   </body>
 </html>

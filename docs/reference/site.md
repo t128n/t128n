@@ -14,7 +14,7 @@ export declare const site: {
   description: string;
   author: string;
   repo: string;
-  social: { bluesky: string; github: string; email: string };
+  social: { github: string; email: string };
   blog: { title: string; description: string };
 };
 ```

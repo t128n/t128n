@@ -13,7 +13,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         const { pathname } = new URL(page);
-        return pathname !== "/404/" && pathname !== "/glyphs/" && !pathname.startsWith("/design/");
+        return pathname !== "/404/" && pathname !== "/glyphs/";
       },
     }),
     mdx(),
@@ -22,7 +22,6 @@ export default defineConfig({
     plugins: [tailwindcss()],
   },
   redirects: {
-    "/go/bsky": "http://mu.social/profile/t128n.dev",
     "/writing": "/blog/",
     "/writing/[...slug]": "/blog/[...slug]",
   },

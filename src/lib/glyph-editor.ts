@@ -39,14 +39,13 @@ export function mount(): void {
   const status = $("glyph-status");
 
   // Start from the page's text color so the preview is readable in either theme.
-  const computed = getComputedStyle(document.body).color.match(/\d+/g);
-  if (computed) {
-    color.value =
-      "#" +
-      computed
-        .slice(0, 3)
-        .map((n) => Number(n).toString(16).padStart(2, "0"))
-        .join("");
+  // The theme uses oklch(), so let a canvas convert it to sRGB for the hex input.
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (ctx) {
+    ctx.fillStyle = getComputedStyle(document.body).color;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+    color.value = "#" + Array.from([r, g, b], (n) => n!.toString(16).padStart(2, "0")).join("");
   }
 
   const options = (cell?: number) => ({

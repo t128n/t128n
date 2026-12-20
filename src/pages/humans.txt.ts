@@ -12,7 +12,6 @@ export async function GET(context: APIContext) {
   return renderText(template, {
     author: site.author,
     host,
-    bluesky: site.social.bluesky,
     github: site.social.github,
     last_update: lastUpdate,
   });

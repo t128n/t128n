@@ -1,65 +1,31 @@
 ---
 title: Design
-description: The shadcn/ui component layer, Tailwind theme tokens, app primitives, and reading styles.
+description: The @t128n shadcn registry theme, the installed component, and reading styles.
 section: Learn
 order: 60
 ---
 
-## Component layer
+## Registry theme
 
-The site uses shadcn/ui with Tailwind CSS v4. Components live in
-`src/components/ui` as source files that can be edited directly: `button`,
-`card`, `badge`, `input`, `textarea`, `label`, `select`, and `table`.
+The theme and fonts come from the `@t128n` shadcn registry, maintained in the separate design repository (`github.com/t128n/design`). `components.json` uses `style: base-nova`, `baseColor: neutral`, Base UI primitives, and the registry `@t128n`. The registry currently resolves to `http://localhost:5173/r/{name}.json`, the design repository served by its `bun run registry:build && bun run dev`; there is no public registry host yet.
 
-`components.json` records the shadcn CLI configuration. Astro renders React
-components statically through `@astrojs/react`, so pages stay static HTML with
-no client JavaScript unless an interactive script is added explicitly.
+`bunx shadcn add @t128n/t128n` re-pulls theme changes into `src/styles/global.css`. Do not hand-edit tokens there; change the registry instead. The component specimen lives in the design repository.
 
-Astro pages use native elements, Tailwind utilities, shadcn components, and
-`buttonVariants` for links styled as buttons. Shared pieces such as the header,
-footer, and writing list stay as Astro components.
+## Look
 
-## Theme
+Stock shadcn neutral, graphite only: no accent colour, and a near-black primary. Text is Geist Variable; Geist Mono is used only for `code`, `kbd`, `pre`, and `samp`. The radius is `0.3125rem`, rules are hairlines, and there are no shadows or cards.
 
-`src/styles/global.css` imports Tailwind and defines the customized shadcn
-theme:
+Light is the base. Dark mode is derived from the registry `.dark` tokens and follows `prefers-color-scheme` through a small inline script in `src/layouts/base.astro`. There is no toggle. Shiki uses the `github-light` and `github-dark` dual themes.
 
-- shadcn semantic variables in `:root`: warm off-white `--background`, slightly
-  lighter `--card`, warm near-black `--foreground`, muted surfaces, border,
-  input, primary, and ring.
-- t128n custom tokens layered on top: `--brand`, `--brand-soft`, `--success`,
-  `--success-soft`, `--warning`, and `--warning-soft`.
-- `@theme inline` maps those variables to Tailwind utilities such as
-  `bg-background`, `text-muted-foreground`, `border-border`, `bg-primary`, and
-  `text-brand`.
-- Font families use locally bundled Instrument Sans Variable for UI and
-  JetBrains Mono Variable for metadata and code.
+## Components
 
-The customized theme differs from stock shadcn through its warm off-white
-background, typefaces, warm neutral borders, `0.5rem` radii, and cobalt
-primary. It is light-only for now; a dark scheme can be added later by adding
-`.dark` token overrides without rewriting components.
-
-## App translation
-
-`/design/` is an unlisted, no-index app workspace specimen using the same
-`Button`, `Badge`, `Input`, `Select`, `Textarea`, `Table`, and label primitives
-without adding card wrappers around the site's content. `/design/packy/` and
-`/design/packy/bundle/` show those primitives in a sidebar app shell for
-Packy, including navigation, table, code block, and detail metadata. All three
-are excluded from the sitemap and share `src/components/ui` with the site
-pages. See [Pages and layouts](./pages-and-layouts.md#the-base-layout) for the
-shared shell.
+`src/components/ui/button.tsx` is the only shadcn component installed; `/glyphs/` uses it. Astro renders React components statically through `@astrojs/react`, so pages stay static HTML with no client JavaScript unless an interactive script is added explicitly. Shared pieces such as the header and the writing list are Astro components. Add further stock components with `bunx shadcn add <name>`; wrap them instead of editing them, as the design repository README asks.
 
 ## Reading flow
 
-`src/styles/site.css` holds only the pieces that do not belong in utility
-markup: Markdown `.prose` flow (measure, headings, lists, blockquotes, inline
-code, and code blocks), the Shiki code block background, and the glyph editor.
-The prose rules use the same CSS variables as the shadcn theme.
+`src/styles/site.css` holds the pieces that do not belong in utility markup: Markdown `.prose` flow (measure, headings, lists, blockquotes, inline code, and code blocks), the Shiki dual-theme code colours, and the glyph editor. The prose rules use the same CSS variables as the theme.
 
 ## What it unlocks
 
-- [Glyphs](./glyphs.md) renders the wordmark typeface using the theme buttons.
-- [Pages and layouts](./pages-and-layouts.md) renders the shell and pages this
-  system styles.
+- [Glyphs](./glyphs.md) renders the wordmark typeface using the theme button.
+- [Pages and layouts](./pages-and-layouts.md) renders the shell and pages this system styles.
