@@ -1,15 +1,15 @@
 ---
 title: Design
-description: The @t128n shadcn registry theme, the installed component, and reading styles.
+description: The t128n shadcn registry theme, the installed component, and reading styles.
 section: Learn
 order: 60
 ---
 
 ## Registry theme
 
-The theme and fonts come from the `@t128n` shadcn registry, maintained in the separate design repository (`github.com/t128n/design`). `components.json` uses `style: base-nova`, `baseColor: neutral`, Base UI primitives, and the registry `@t128n`. The registry currently resolves to `http://localhost:5173/r/{name}.json`, the design repository served by its `bun run registry:build && bun run dev`; there is no public registry host yet.
+The theme and fonts come from the t128n shadcn registry, maintained in the separate design repository (`github.com/t128n/design`). `components.json` uses `style: base-nova`, `baseColor: neutral`, Base UI primitives, and `"registries": {}`: shadcn reads the registry straight from GitHub, so nothing has to be built or served locally.
 
-`bunx shadcn add @t128n/t128n` re-pulls theme changes into `src/styles/global.css`. Do not hand-edit tokens there; change the registry instead. The component specimen lives in the design repository.
+`bunx shadcn@latest add t128n/design/t128n` installs or updates the theme in `src/styles/global.css`. The formatter skips that file, so shadcn owns its formatting and a repeated add changes nothing. Do not hand-edit tokens there; change the registry instead. The component specimen lives in the design repository.
 
 ## Look
 

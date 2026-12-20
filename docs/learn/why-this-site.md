@@ -16,7 +16,7 @@ The site solves this with a static build from files in the repository. The writi
 Three constraints shape the rest of the docs.
 
 - **Static output.** Every page is generated at build time. There is no server and no runtime database.
-- **Semantic HTML.** Pages use elements for their meaning. Styling comes from [Tailwind CSS and shadcn/ui](./design.md#registry-theme) with theme tokens from the `@t128n` shadcn registry, not from a bespoke component system.
+- **Semantic HTML.** Pages use elements for their meaning. Styling comes from [Tailwind CSS and shadcn/ui](./design.md#registry-theme) with theme tokens from the t128n shadcn registry, not from a bespoke component system.
 - **Content in the repository.** A post is a file under version control. Publishing is a commit.
 
 ## The site identity

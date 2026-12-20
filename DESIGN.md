@@ -1,11 +1,11 @@
 # Design Notes
 
 `t128n.dev` is a small personal website and technical blog built with Astro,
-React, Tailwind CSS v4, and shadcn/ui components with the `@t128n` shadcn registry theme.
+React, Tailwind CSS v4, and shadcn/ui components with the t128n shadcn registry theme.
 
 ## Direction
 
-- Theme and fonts come from the `@t128n` shadcn registry (the design
+- Theme and fonts come from the t128n shadcn registry (the design
   repository, `github.com/t128n/design`). The site consumes it; it does not
   fork it.
 - Stock shadcn neutral, graphite only: no accent colour, near-black primary,
@@ -21,12 +21,11 @@ React, Tailwind CSS v4, and shadcn/ui components with the `@t128n` shadcn regist
 - Astro content collections for blog articles.
 - Tailwind CSS v4 via `@tailwindcss/vite`, configured in `astro.config.ts`.
 - `components.json`: `style: base-nova`, `baseColor: neutral`, Base UI
-  primitives, registry `@t128n` (currently `http://localhost:5173/r/{name}.json`,
-  the design repository served by its `bun run registry:build && bun run dev`;
-  no public host yet).
+  primitives, `"registries": {}`. The theme installs straight from GitHub.
 - `src/components/ui/button.tsx` is the only shadcn component installed.
 - `src/styles/global.css` holds the registry theme tokens. Do not hand-edit
-  them: change the registry, then run `bunx shadcn add @t128n/t128n`.
+  them: change the registry, then run `bunx shadcn@latest add t128n/design/t128n`
+  (oxfmt skips `src/styles/global.css`, so the add never duplicates rules).
 - `src/styles/site.css` holds only pieces outside utility markup: Markdown
   `.prose` flow, Shiki code colours, and the unlisted glyph editor.
 - Markdown for articles, with MDX available when needed.
