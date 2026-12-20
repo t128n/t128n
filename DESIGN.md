@@ -25,7 +25,7 @@ React, Tailwind CSS v4, and shadcn/ui components with the t128n shadcn registry 
 - `src/components/ui/button.tsx` is the only shadcn component installed.
 - `src/styles/global.css` holds the registry theme tokens. Do not hand-edit
   them: change the registry, then run `bunx shadcn@latest add t128n/design/t128n`
-  and `bun run fmt`, and drop any block the merge duplicates.
+  (oxfmt skips `src/styles/global.css`, so the add never duplicates rules).
 - `src/styles/site.css` holds only pieces outside utility markup: Markdown
   `.prose` flow, Shiki code colours, and the unlisted glyph editor.
 - Markdown for articles, with MDX available when needed.

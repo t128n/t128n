@@ -9,7 +9,7 @@ order: 60
 
 The theme and fonts come from the t128n shadcn registry, maintained in the separate design repository (`github.com/t128n/design`). `components.json` uses `style: base-nova`, `baseColor: neutral`, Base UI primitives, and `"registries": {}`: shadcn reads the registry straight from GitHub, so nothing has to be built or served locally.
 
-`bunx shadcn@latest add t128n/design/t128n` installs or updates the theme in `src/styles/global.css`. Run `bun run fmt` afterwards and drop any block the merge duplicates. Do not hand-edit tokens there; change the registry instead. The component specimen lives in the design repository.
+`bunx shadcn@latest add t128n/design/t128n` installs or updates the theme in `src/styles/global.css`. The formatter skips that file, so shadcn owns its formatting and a repeated add changes nothing. Do not hand-edit tokens there; change the registry instead. The component specimen lives in the design repository.
 
 ## Look
 
