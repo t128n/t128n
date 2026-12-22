@@ -9,6 +9,30 @@ const links = [
   { href: site.social.github, label: "GitHub", rel: "me" },
   { href: site.social.email, label: "Email" },
 ];
+
+const projects = [
+  {
+    href: "https://packy.js.org",
+    name: "packy",
+    stack: "TypeScript",
+    summary:
+      "Bundles an npm package and its dependency tree into one tarball for machines without registry access. npm runs in the browser through WebContainers, so there is no server.",
+  },
+  {
+    href: "https://t128n.github.io/opencode-shelves/",
+    name: "opencode-shelves",
+    stack: "JavaScript",
+    summary:
+      "Turns the OpenCode Desktop sidebar into an inbox: sessions that need you on top, finished ones out of the way. Based on T3 Code's thread sidebar, with its own code.",
+  },
+  {
+    href: "https://github.com/t128n/torbit",
+    name: "torbit",
+    stack: "Go",
+    summary:
+      "Windows builds of Orbit with a native service and GitHub Enterprise support. An ordered patch series on a pinned upstream release keeps the fork small enough to maintain.",
+  },
+];
 ---
 
 <Base title={title} description={description}>
@@ -27,6 +51,25 @@ const links = [
 
   <h1 class="sr-only">{site.author}</h1>
   <p class="max-w-[56ch] text-[17px] leading-relaxed text-foreground/80">{description}</p>
+
+  <section class="mt-10" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">Projects</h2>
+    <ul>
+      {
+        projects.map((project) => (
+          <li class="border-b border-border/60 py-3">
+            <div class="flex items-baseline justify-between gap-4">
+              <a class="font-medium underline-offset-4 hover:underline" href={project.href}>
+                {project.name}
+              </a>
+              <span class="shrink-0 text-sm text-muted-foreground">{project.stack}</span>
+            </div>
+            <p class="mt-1 max-w-[56ch] text-[15px] leading-relaxed text-muted-foreground">{project.summary}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 
   <section class="mt-10" aria-labelledby="elsewhere-heading">
     <h2 id="elsewhere-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">Elsewhere</h2>
