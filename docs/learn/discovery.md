@@ -17,7 +17,7 @@ The feed reads the same entries and the same URL helper as the blog index, so a 
 
 ## Sitemap and robots
 
-`@astrojs/sitemap` writes `sitemap-index.xml` from the generated pages. It skips `404` and the unlisted glyphs page.
+`@astrojs/sitemap` writes `sitemap-index.xml` from the generated pages. It skips `404`, the unlisted glyphs page, and the blog index while there are no posts.
 
 `/robots.txt` is rendered from a template. It points crawlers at the sitemap and nothing else.
 
