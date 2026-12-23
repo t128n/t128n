@@ -11,7 +11,7 @@ A reader, a crawler, and a language model each need a machine-readable view of t
 
 ## RSS
 
-`/rss.xml` is built from the published posts, newest first. Each item carries the title, the optional description, the publication date, and the post URL.
+`/rss.xml` is built from the published posts and notes, newest first. Each item carries the title, the optional description, the publication date, and the post URL. A note has no title, so [`noteExcerpt`](../reference/notes.md#noteexcerpt) supplies one and the full text is the description.
 
 The feed reads the same entries and the same URL helper as the blog index, so a missing post is missing from both.
 

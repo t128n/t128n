@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/base.astro";
+import NoteItem from "@/components/note-item.astro";
+import { publishedNotes } from "@/lib/notes";
+import { site } from "@/lib/site";
+
+export const title = site.notes.title;
+export const description = site.notes.description;
+
+const notes = publishedNotes(await getCollection("notes"));
+---
+
+<Base title={title} description={description}>
+  <h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
+  <p class="mt-2 max-w-[56ch] text-muted-foreground">{description}</p>
+
+  <div class="mt-8">
+    {
+      notes.length === 0 ? (
+        <p class="text-muted-foreground">No notes yet.</p>
+      ) : (
+        <ol>
+          {notes.map((note) => (
+            <li class="border-b border-border/60 py-5 first:pt-0">
+              <NoteItem note={note} />
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </div>
+</Base>

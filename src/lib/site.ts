@@ -9,6 +9,10 @@ interface SiteConfig {
     title: string;
     description: string;
   };
+  notes: {
+    title: string;
+    description: string;
+  };
 }
 
 export const site = {
@@ -25,5 +29,9 @@ export const site = {
   blog: {
     title: "Writing",
     description: "Occasional notes on software, data, and the systems around them.",
+  },
+  notes: {
+    title: "Notes",
+    description: "Short updates on what I'm building.",
   },
 } as const satisfies SiteConfig;
