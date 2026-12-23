@@ -4,7 +4,7 @@ interface SiteConfig {
   description: string;
   author: string;
   repo: string;
-  social: Record<"github" | "email", string>;
+  social: Record<"github" | "x" | "email", string>;
   blog: {
     title: string;
     description: string;
@@ -24,6 +24,7 @@ export const site = {
   repo: "t128n/t128n",
   social: {
     github: "https://github.com/t128n",
+    x: "https://x.com/_t128n",
     email: "mailto:t128n@ipv4.8shield.net",
   },
   blog: {

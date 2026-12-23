@@ -10,6 +10,7 @@ export const description = site.description;
 
 const links = [
   { href: site.social.github, label: "GitHub", rel: "me" },
+  { href: site.social.x, label: "X", rel: "me" },
   { href: site.social.email, label: "Email" },
 ];
 
@@ -50,7 +51,7 @@ const projects = [
       "@type": "Person",
       name: site.author,
       url: `${site.url}/`,
-      sameAs: [site.social.github],
+      sameAs: [site.social.github, site.social.x],
     })}
   />
 
