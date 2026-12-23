@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every hour to pick up new notes from Shoutrrr.
+  schedule:
+    - cron: "17 * * * *"
 
 jobs:
   ci:
@@ -34,6 +37,10 @@ jobs:
           bun-version: 1.4.2
       - run: bun install --frozen-lockfile
       - run: bun run build
+        env:
+          # Pull requests build without the key.
+          SHOUTRRR_TOKEN: ${{ github.event_name != 'pull_request' && secrets.SHOUTRRR_TOKEN || '' }}
+          SHOUTRRR_URL: ${{ vars.SHOUTRRR_URL }}
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:

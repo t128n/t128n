@@ -7,6 +7,12 @@ order: 3
 
 You get a note at `/notes/hello/`, listed on the notes page, the homepage, and in the RSS feed.
 
+## Publish from Shoutrrr
+
+Publish a post in Shoutrrr. It appears on the site after the next hourly build. To see it sooner, run the CI workflow by hand on `main`.
+
+To keep a note only on the site, write it as a file instead.
+
 ## Create the file
 
 Create `src/content/notes/hello.md`. The file name becomes the permalink.
