@@ -43,7 +43,7 @@ React, Tailwind CSS v4, and shadcn/ui components with the t128n shadcn registry 
   (`src/components/header.astro`). No navigation bar and no footer.
 - Home (`/`): brand, one-paragraph intro, a "Projects" label with
   hairline-separated rows (name, stack, short summary), the three latest notes
-  once one is published, and an "Elsewhere" label with GitHub and Email links. It does not list posts or link to `/blog/`.
+  once one is published, and an "Elsewhere" label with GitHub, X, and Email links. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
 - Notes (`/notes/`): "Notes" heading, description, and every note in full with its
