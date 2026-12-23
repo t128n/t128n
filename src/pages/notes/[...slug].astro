@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Base from "@/layouts/base.astro";
+import NoteItem from "@/components/note-item.astro";
+import { noteExcerpt, publishedNotes } from "@/lib/notes";
+import { site } from "@/lib/site";
+
+export async function getStaticPaths() {
+  const notes = publishedNotes(await getCollection("notes"));
+
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const heading = noteExcerpt(note);
+---
+
+<Base
+  title={heading}
+  description={noteExcerpt(note, 200)}
+  type="article"
+  publishedTime={note.data.publishedAt}
+>
+  <a class="text-[13px] text-muted-foreground hover:text-foreground" href="/notes/">← {site.notes.title}</a>
+  <h1 class="sr-only">{heading}</h1>
+  <div class="mt-3.5">
+    <NoteItem note={note} />
+  </div>
+</Base>

@@ -1,6 +1,7 @@
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import { collectOgPages, renderOgImage } from "@/lib/og";
+import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { postUrl, publishedPosts } from "@/lib/posts";
 
 // Auto-discover all static .astro pages in src/pages (excluding dynamic routes)
@@ -27,6 +28,7 @@ const staticPages = Object.entries(astroPages).flatMap(([file, mod]) =>
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = publishedPosts(await getCollection("blog"));
+  const notes = publishedNotes(await getCollection("notes"));
 
   return collectOgPages([
     ...staticPages,
@@ -35,6 +37,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
       title: post.data.title,
       description: post.data.description,
     })),
+    ...notes.map((note) => ({ pathname: noteUrl(note), title: noteExcerpt(note) })),
   ]).map(({ slug, title, description }) => ({
     params: { route: `${slug}.jpg` },
     props: { data: { title, description } },

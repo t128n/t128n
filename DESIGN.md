@@ -42,10 +42,12 @@ React, Tailwind CSS v4, and shadcn/ui components with the t128n shadcn registry 
 - Every page starts with a plain-text `t128n` brand linking home
   (`src/components/header.astro`). No navigation bar and no footer.
 - Home (`/`): brand, one-paragraph intro, a "Projects" label with
-  hairline-separated rows (name, stack, short summary), and an "Elsewhere" label
-  with GitHub and Email links. It does not list posts or link to `/blog/`.
+  hairline-separated rows (name, stack, short summary), the three latest notes
+  once one is published, and an "Elsewhere" label with GitHub and Email links. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
+- Notes (`/notes/`): "Notes" heading, description, and every note in full with its
+  date as the permalink. A note page shows the same item under a "← Notes" link.
 - Article: "← Writing" back link, title, optional description, date line
   (published and updated), hairline, then the `.prose` reading flow.
 - `/glyphs/` (unlisted tool) and `/404/` use the same tokens; glyphs uses the
@@ -61,6 +63,9 @@ Articles live in `src/content/blog` and use typed frontmatter:
 - `publishedAt`
 - `updatedAt` (optional)
 - `draft` (optional)
+
+Notes live in `src/content/notes`. They are short, have no title, and use only
+`publishedAt` and `draft` (optional).
 
 Drafts remain visible during development and are excluded from production
 builds. There are no tags, categories, authors, or series.
