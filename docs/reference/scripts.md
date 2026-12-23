@@ -19,3 +19,4 @@ All scripts run through Bun. See [running the site](../quick-start/run-the-site.
 | `lint`      | `oxlint`                  | Lint the repository.              |
 | `lint:fix`  | `oxlint --fix`            | Lint and apply safe fixes.        |
 | `test`      | `bun test`                | Run the test suite.               |
+| `note`      | `bun scripts/note.ts`     | Publish a note and open it in X.  |

@@ -64,7 +64,7 @@ Articles live in `src/content/blog` and use typed frontmatter:
 - `updatedAt` (optional)
 - `draft` (optional)
 
-Notes come from published Shoutrrr posts at build time and from `src/content/notes`. They are short, have no title, and use only
+Notes live in `src/content/notes`. They are short, have no title, and use only
 `publishedAt` and `draft` (optional).
 
 Drafts remain visible during development and are excluded from production

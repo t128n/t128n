@@ -36,8 +36,6 @@ Development builds keep drafts visible so the author can preview them. The funct
 
 A note is a short update without a title: one `.md` file under `src/content/notes/`. It needs only `publishedAt`, which can carry a time so several notes on one day keep their order. Drafts work the same way as for posts. The helpers are described in [notes](../reference/notes.md).
 
-Most notes come from [Shoutrrr](https://shoutrrr.com): a build reads every published post through its API and adds it to the same collection. CI rebuilds the site every hour, so a new post appears within about an hour. See [shoutrrr](../reference/shoutrrr.md).
-
 ## Post URLs
 
 A post URL is `/blog/` plus the collection id. The id is the file path without its extension, so `src/content/blog/hello-world.md` becomes `/blog/hello-world/`.

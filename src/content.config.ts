@@ -1,7 +1,6 @@
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
-import { withShoutrrr } from "./lib/shoutrrr";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/blog" }),
@@ -15,7 +14,7 @@ const blog = defineCollection({
 });
 
 const notes = defineCollection({
-  loader: withShoutrrr(glob({ pattern: "**/[^_]*.md", base: "./src/content/notes" })),
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/notes" }),
   schema: z.object({
     publishedAt: z.coerce.date(),
     draft: z.boolean().default(false),

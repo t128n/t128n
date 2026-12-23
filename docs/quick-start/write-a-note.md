@@ -7,11 +7,15 @@ order: 3
 
 You get a note at `/notes/hello/`, listed on the notes page, the homepage, and in the RSS feed.
 
-## Publish from Shoutrrr
+## Publish to the site and X
 
-Publish a post in Shoutrrr. It appears on the site after the next hourly build. To see it sooner, run the CI workflow by hand on `main`.
+```sh
+bun run note "Your text"
+```
 
-To keep a note only on the site, write it as a file instead.
+The command opens a pull request that adds the note and merges itself once CI passes. It then opens the X composer with the same text, where you press Post. It needs the GitHub CLI, signed in, and leaves your local checkout alone. For several lines, pipe the text in: `pbpaste | bun run note`.
+
+To write a note by hand instead, follow the steps below.
 
 ## Create the file
 

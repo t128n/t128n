@@ -22,7 +22,6 @@ How the t128n.dev site works, kept in the repository and not published.
 - [site](reference/site.md)
 - [posts](reference/posts.md)
 - [notes](reference/notes.md)
-- [shoutrrr](reference/shoutrrr.md)
 - [glyphs](reference/glyphs.md)
 - [glyph-editor](reference/glyph-editor.md)
 - [og](reference/og.md)
