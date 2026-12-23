@@ -8,7 +8,8 @@ on:
 
 jobs:
   deploy:
-    if: github.event.workflow_run.conclusion == 'success'
+    # A pull request from a fork's main branch also matches `branches: [main]`.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
     runs-on: ubuntu-slim
     permissions:
       contents: read
@@ -31,3 +32,23 @@ jobs:
           command: pages deploy dist --project-name=t128n-dev --branch=main
           packageManager: npm
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  syndicate:
+    needs: deploy
+    runs-on: ubuntu-slim
+    # Two deploys at once must not both send the same note.
+    concurrency: syndicate
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Send new notes to Shoutrrr as drafts
+        run: bun scripts/syndicate.ts
+        env:
+          SHOUTRRR_TOKEN: ${{ secrets.SHOUTRRR_TOKEN }}
+          SHOUTRRR_URL: ${{ vars.SHOUTRRR_URL }}

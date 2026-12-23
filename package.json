@@ -11,7 +11,8 @@
     "fmt:check": "oxfmt --check",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "test": "bun test"
+    "test": "bun test",
+    "syndicate": "bun scripts/syndicate.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
