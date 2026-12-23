@@ -5,7 +5,7 @@ import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { formatDate } from "@/lib/posts";
 import { site } from "@/lib/site";
 
-export const title = site.title;
+export const title = site.author;
 export const description = site.description;
 
 const links = [
@@ -30,6 +30,13 @@ const projects = [
     stack: "JavaScript",
     summary:
       "Turns the OpenCode Desktop sidebar into an inbox: sessions that need you on top, finished ones out of the way. Based on T3 Code's thread sidebar, with its own code.",
+  },
+  {
+    href: "https://opencode-concise.t128n.dev/",
+    name: "opencode-concise",
+    stack: "JavaScript",
+    summary:
+      "A two-line output style that makes OpenCode answer in fewer words. In my benchmark on Haiku 4.5, answers were 42% shorter and the hidden tests still passed.",
   },
   {
     href: "https://github.com/t128n/torbit",
