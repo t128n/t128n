@@ -8,7 +8,8 @@ on:
 
 jobs:
   deploy:
-    if: github.event.workflow_run.conclusion == 'success'
+    # A pull request from a fork's main branch also matches `branches: [main]`.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request'
     runs-on: ubuntu-slim
     permissions:
       contents: read
