@@ -40,13 +40,13 @@ Only a page that exports `title` gets an image, and every published post gets on
 
 ## Feeds and discovery
 
-| URL                         | Source                                  | Content                                                                     |
-| --------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
-| `/rss.xml`                  | `src/pages/rss.xml.ts`                  | The feed of posts and notes. See [RSS](../learn/discovery.md#rss).          |
-| `/sitemap-index.xml`        | `@astrojs/sitemap`                      | The sitemap index for `sitemap-0.xml`; `/404/` and `/glyphs/` are excluded. |
-| `/robots.txt`               | `src/pages/robots.txt.ts`               | Crawler rules and the sitemap URL.                                          |
-| `/llms.txt`                 | `src/pages/llms.txt.ts`                 | A plain-text site summary.                                                  |
-| `/humans.txt`               | `src/pages/humans.txt.ts`               | The author and the technology.                                              |
-| `/.well-known/security.txt` | `src/pages/.well-known/security.txt.ts` | The security contact.                                                       |
+| URL                         | Source                                  | Content                                                                                                                  |
+| --------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `/rss.xml`                  | `src/pages/rss.xml.ts`                  | The feed of posts and notes. See [RSS](../learn/discovery.md#rss).                                                       |
+| `/sitemap-index.xml`        | `@astrojs/sitemap`                      | The sitemap index for `sitemap-0.xml`; `/404/` and `/glyphs/` are excluded, and so is `/blog/` while there are no posts. |
+| `/robots.txt`               | `src/pages/robots.txt.ts`               | Crawler rules and the sitemap URL.                                                                                       |
+| `/llms.txt`                 | `src/pages/llms.txt.ts`                 | A plain-text site summary.                                                                                               |
+| `/humans.txt`               | `src/pages/humans.txt.ts`               | The author and the technology.                                                                                           |
+| `/.well-known/security.txt` | `src/pages/.well-known/security.txt.ts` | The security contact.                                                                                                    |
 
 The text endpoints all render through [`renderText`](./text.md#rendertext) and answer with `text/plain; charset=utf-8`. The OG route answers with `image/jpeg`; because static output drops response headers, the cache policy for `/og/*` lives in `public/_headers` as `Cache-Control: public, max-age=3600`.
