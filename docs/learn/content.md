@@ -32,6 +32,10 @@ function visible(post: BlogPost, production: boolean): boolean {
 
 Development builds keep drafts visible so the author can preview them. The function is described in [the `isPublished` entry](../reference/posts.md#ispublished).
 
+## Notes
+
+A note is a short update without a title: one `.md` file under `src/content/notes/`. It needs only `publishedAt`, which can carry a time so several notes on one day keep their order. Drafts work the same way as for posts. The helpers are described in [notes](../reference/notes.md).
+
 ## Post URLs
 
 A post URL is `/blog/` plus the collection id. The id is the file path without its extension, so `src/content/blog/hello-world.md` becomes `/blog/hello-world/`.

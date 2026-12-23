@@ -1,5 +1,8 @@
 ---
+import { getCollection } from "astro:content";
 import Base from "@/layouts/base.astro";
+import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
+import { formatDate } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 export const title = site.title;
@@ -9,6 +12,8 @@ const links = [
   { href: site.social.github, label: "GitHub", rel: "me" },
   { href: site.social.email, label: "Email" },
 ];
+
+const notes = publishedNotes(await getCollection("notes")).slice(0, 3);
 
 const projects = [
   {
@@ -70,6 +75,33 @@ const projects = [
       }
     </ul>
   </section>
+
+  {
+    notes.length > 0 && (
+      <section class="mt-10" aria-labelledby="notes-heading">
+        <h2 id="notes-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">
+          <a class="hover:text-foreground" href="/notes/">
+            {site.notes.title} →
+          </a>
+        </h2>
+        <ol>
+          {notes.map((note) => (
+            <li class="border-b border-border/60">
+              <a class="group flex items-baseline justify-between gap-4 py-2.5" href={noteUrl(note)}>
+                <span class="underline-offset-4 group-hover:underline">{noteExcerpt(note)}</span>
+                <time
+                  class="shrink-0 text-sm text-muted-foreground tabular-nums"
+                  datetime={note.data.publishedAt.toISOString()}
+                >
+                  {formatDate(note.data.publishedAt, "medium")}
+                </time>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
 
   <section class="mt-10" aria-labelledby="elsewhere-heading">
     <h2 id="elsewhere-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">Elsewhere</h2>

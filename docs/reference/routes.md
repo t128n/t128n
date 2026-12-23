@@ -9,13 +9,15 @@ URLs come from the files in `src/pages/` and from the content collections. See [
 
 ## Pages
 
-| URL          | Source                           | Content                                      |
-| ------------ | -------------------------------- | -------------------------------------------- |
-| `/`          | `src/pages/index.astro`          | The brand, intro, recent writing, and links. |
-| `/blog/`     | `src/pages/blog/index.astro`     | Published posts, newest first.               |
-| `/blog/:id/` | `src/pages/blog/[...slug].astro` | One published post per collection entry.     |
-| `/glyphs/`   | `src/pages/glyphs.astro`         | The unlisted glyph editor, marked noindex.   |
-| `/404/`      | `src/pages/404.astro`            | The not-found page, marked noindex.          |
+| URL           | Source                            | Content                                              |
+| ------------- | --------------------------------- | ---------------------------------------------------- |
+| `/`           | `src/pages/index.astro`           | The brand, intro, projects, latest notes, and links. |
+| `/blog/`      | `src/pages/blog/index.astro`      | Published posts, newest first.                       |
+| `/blog/:id/`  | `src/pages/blog/[...slug].astro`  | One published post per collection entry.             |
+| `/notes/`     | `src/pages/notes/index.astro`     | Published notes in full, newest first.               |
+| `/notes/:id/` | `src/pages/notes/[...slug].astro` | One published note per collection entry.             |
+| `/glyphs/`    | `src/pages/glyphs.astro`          | The unlisted glyph editor, marked noindex.           |
+| `/404/`       | `src/pages/404.astro`             | The not-found page, marked noindex.                  |
 
 ## Redirects
 
@@ -34,13 +36,13 @@ The former writing index points at the blog. `astro.config.ts` registers the ind
 | `/favicon.svg`  | `public/favicon.svg`         | The site icon.                                |
 | `/t128n.png`    | `public/t128n.png`           | A 1024×1024 PNG icon that no page references. |
 
-Only a page that exports `title` gets an image, and every published post gets one from its `postUrl`. Glyphs exports a title, so the images include `/og/index.jpg`, `/og/blog.jpg`, `/og/glyphs.jpg`, and `/og/404.jpg`, plus `/og/blog-<id>.jpg` per post. The route fails the build when two pathnames flatten to the same slug; see [`collectOgPages`](./og.md#collectogpages).
+Only a page that exports `title` gets an image, and every published post gets one from its `postUrl`. Notes get one from `noteUrl`. Glyphs exports a title, so the images include `/og/index.jpg`, `/og/blog.jpg`, `/og/glyphs.jpg`, and `/og/404.jpg`, plus `/og/blog-<id>.jpg` per post. The route fails the build when two pathnames flatten to the same slug; see [`collectOgPages`](./og.md#collectogpages).
 
 ## Feeds and discovery
 
 | URL                         | Source                                  | Content                                                                     |
 | --------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
-| `/rss.xml`                  | `src/pages/rss.xml.ts`                  | The blog feed. See [RSS](../learn/discovery.md#rss).                        |
+| `/rss.xml`                  | `src/pages/rss.xml.ts`                  | The feed of posts and notes. See [RSS](../learn/discovery.md#rss).          |
 | `/sitemap-index.xml`        | `@astrojs/sitemap`                      | The sitemap index for `sitemap-0.xml`; `/404/` and `/glyphs/` are excluded. |
 | `/robots.txt`               | `src/pages/robots.txt.ts`               | Crawler rules and the sitemap URL.                                          |
 | `/llms.txt`                 | `src/pages/llms.txt.ts`                 | A plain-text site summary.                                                  |
