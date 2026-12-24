@@ -41,7 +41,7 @@ React, Tailwind CSS v4, and shadcn/ui components with the t128n shadcn registry 
 - One narrow centred column (about 42rem).
 - Every page starts with a plain-text `t128n` brand linking home
   (`src/components/header.astro`). No navigation bar and no footer.
-- Home (`/`): brand, one-paragraph intro, a "Projects" label with
+- Home (`/`): brand, the author name as the heading, one-paragraph intro, a "Projects" label with
   hairline-separated rows (name, stack, short summary), the three latest notes
   once one is published, and an "Elsewhere" label with GitHub, X, and Email links. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows

@@ -9,15 +9,15 @@ URLs come from the files in `src/pages/` and from the content collections. See [
 
 ## Pages
 
-| URL           | Source                            | Content                                              |
-| ------------- | --------------------------------- | ---------------------------------------------------- |
-| `/`           | `src/pages/index.astro`           | The brand, intro, projects, latest notes, and links. |
-| `/blog/`      | `src/pages/blog/index.astro`      | Published posts, newest first.                       |
-| `/blog/:id/`  | `src/pages/blog/[...slug].astro`  | One published post per collection entry.             |
-| `/notes/`     | `src/pages/notes/index.astro`     | Published notes in full, newest first.               |
-| `/notes/:id/` | `src/pages/notes/[...slug].astro` | One published note per collection entry.             |
-| `/glyphs/`    | `src/pages/glyphs.astro`          | The unlisted glyph editor, marked noindex.           |
-| `/404/`       | `src/pages/404.astro`             | The not-found page, marked noindex.                  |
+| URL           | Source                            | Content                                                    |
+| ------------- | --------------------------------- | ---------------------------------------------------------- |
+| `/`           | `src/pages/index.astro`           | The brand, name, intro, projects, latest notes, and links. |
+| `/blog/`      | `src/pages/blog/index.astro`      | Published posts, newest first.                             |
+| `/blog/:id/`  | `src/pages/blog/[...slug].astro`  | One published post per collection entry.                   |
+| `/notes/`     | `src/pages/notes/index.astro`     | Published notes in full, newest first.                     |
+| `/notes/:id/` | `src/pages/notes/[...slug].astro` | One published note per collection entry.                   |
+| `/glyphs/`    | `src/pages/glyphs.astro`          | The unlisted glyph editor, marked noindex.                 |
+| `/404/`       | `src/pages/404.astro`             | The not-found page, marked noindex.                        |
 
 ## Redirects
 

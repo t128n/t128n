@@ -32,7 +32,7 @@ It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and 
 `src/components/header.astro` renders the plain-text `t128n` brand linking home. There is no navigation bar.
 `src/components/post-list.astro` renders the hairline-separated writing rows (title left, date right) used on the homepage and the blog index.
 
-The homepage shows the brand, the site description, a "Projects" label with selected projects, the three latest notes once one is published, and an "Elsewhere" label with GitHub, X, and Email links. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the hairline-separated post rows. `/glyphs/` uses the stock shadcn `button` from `src/components/ui/button.tsx` and is excluded from the sitemap along with `/404/`.
+The homepage shows the brand, the author name as its heading, the site description, a "Projects" label with selected projects, the three latest notes once one is published, and an "Elsewhere" label with GitHub, X, and Email links. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the hairline-separated post rows. `/glyphs/` uses the stock shadcn `button` from `src/components/ui/button.tsx` and is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 
