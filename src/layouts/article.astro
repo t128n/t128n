@@ -38,25 +38,24 @@ const schema = {
 >
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <article>
-    <a class="text-[13px] text-muted-foreground hover:text-foreground" href="/blog/">← Writing</a>
-    <header class="mt-3.5 mb-9 border-b border-border/60 pb-5">
-      <h1 class="text-[2rem] leading-tight font-semibold tracking-[-0.025em]">{title}</h1>
-      {description && <p class="mt-2.5 text-[17px] leading-normal text-muted-foreground">{description}</p>}
-      <p class="mt-4 text-[13px] text-muted-foreground">
-        <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
-        {
-          updatedAt && (
-            <>
-              {" · "}Updated <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time>
-            </>
-          )
-        }
-      </p>
-    </header>
+  <header class="intro">
+    <p class="dim">
+      <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+      {
+        updatedAt && (
+          <>
+            {" · "}Updated <time datetime={updatedAt.toISOString()}>{formatDate(updatedAt)}</time>
+          </>
+        )
+      }
+    </p>
+    <h1 class="title">{title}</h1>
+    {description && <p class="dim">{description}</p>}
+  </header>
 
-    <div class="prose">
-      <slot />
-    </div>
+  <article class="prose">
+    <slot />
   </article>
+
+  <a class="back" href="/blog/">← All writing</a>
 </Base>

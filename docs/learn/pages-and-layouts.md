@@ -23,20 +23,20 @@ const paths = posts.map((post) => ({ params: { slug: postSlug(post) } }));
 
 ## The base layout
 
-`src/layouts/base.astro` is the HTML shell. It loads the design system and site stylesheets, renders the document head, the skip link, the header, and the main landmark with its single narrow column (about 42rem). An inline script sets the `dark` class from `prefers-color-scheme`.
+`src/layouts/base.astro` is the HTML shell. It loads the site stylesheet, renders the document head, the skip link, the header, and the main landmark with its single narrow column (45rem). The stylesheet follows `prefers-color-scheme` without a script.
 
-It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page uses the same header; there is no footer.
+It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page but the homepage shows the header; there is no footer.
 
 ## Shared components
 
-`src/components/header.astro` renders the plain-text `t128n` brand linking home. There is no navigation bar.
-`src/components/post-list.astro` renders the hairline-separated writing rows (title left, date right) used on the homepage and the blog index.
+`src/components/header.astro` renders the author name linking home and a link to the notes. The homepage skips it, because its heading is the name.
+`src/components/post-list.astro` renders the writing rows (date, then title) used on the blog index.
 
-The homepage shows the brand, the author name as its heading, the site description, a "Projects" label with selected projects, the three latest notes once one is published, and an "Elsewhere" label with GitHub, X, and Email links. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the hairline-separated post rows. `/glyphs/` uses the stock shadcn `button` from `src/components/ui/button.tsx` and is excluded from the sitemap along with `/404/`.
+The homepage shows the author name as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 
-`src/layouts/article.astro` wraps a post. It renders the title, optional description, a date line, the body inside `.prose`, and a "← Writing" back link above the title. The date line shows published and updated dates, followed by a hairline.
+`src/layouts/article.astro` wraps a post. It renders a date line, the title, the optional description, the body inside `.prose`, and a "← All writing" back link below the body. The date line shows published and updated dates.
 
 The layout also emits a `BlogPosting` JSON-LD block and the Open Graph article timestamps. Both read from the post frontmatter, so metadata cannot drift from the visible page.
 

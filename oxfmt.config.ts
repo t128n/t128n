@@ -5,6 +5,4 @@ export default defineConfig({
   semi: true,
   singleQuote: false,
   trailingComma: "all",
-  // Written by `shadcn add t128n/design/t128n`; formatting it makes the next add duplicate rules.
-  ignorePatterns: ["src/styles/global.css"],
 });

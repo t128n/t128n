@@ -9,18 +9,15 @@ interface Props {
 const { posts } = Astro.props;
 ---
 
-<ol>
+<ol class="rows">
   {
     posts.map((post) => (
-      <li class="border-b border-border/60">
-        <a class="group flex items-baseline justify-between gap-4 py-2.5" href={postUrl(post)}>
-          <span class="font-medium underline-offset-4 group-hover:underline">{post.data.title}</span>
-          <time
-            class="shrink-0 text-sm text-muted-foreground tabular-nums"
-            datetime={post.data.publishedAt.toISOString()}
-          >
+      <li>
+        <a href={postUrl(post)}>
+          <time datetime={post.data.publishedAt.toISOString()}>
             {formatDate(post.data.publishedAt, "medium")}
           </time>
+          <strong>{post.data.title}</strong>
         </a>
       </li>
     ))
