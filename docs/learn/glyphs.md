@@ -78,5 +78,5 @@ mount();
 
 ## What it unlocks
 
-- [Design](./design.md) describes the shadcn/ui component layer and theme.
+- [Design](./design.md) describes the stylesheet behind the buttons and inputs.
 - [Reference](../reference/glyphs.md) lists every export of the module.
