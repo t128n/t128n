@@ -17,35 +17,22 @@ const links = [
 const notes = publishedNotes(await getCollection("notes")).slice(0, 3);
 
 const projects = [
-  {
-    href: "https://packy.js.org",
-    name: "packy",
-    stack: "TypeScript",
-    summary:
-      "Bundles an npm package and its dependency tree into one tarball for machines without registry access. npm runs in the browser through WebContainers, so there is no server.",
-  },
+  { href: "https://packy.js.org", name: "packy", summary: "npm packages for offline machines" },
   {
     href: "https://opencode-shelves.t128n.dev/",
     name: "opencode-shelves",
-    stack: "JavaScript",
-    summary:
-      "Turns the OpenCode Desktop sidebar into an inbox: sessions that need you on top, finished ones out of the way. Based on T3 Code's thread sidebar, with its own code.",
+    summary: "an inbox sidebar for OpenCode",
   },
   {
     href: "https://opencode-concise.t128n.dev/",
     name: "opencode-concise",
-    stack: "JavaScript",
-    summary:
-      "A two-line output style that makes OpenCode answer in fewer words. In my benchmark on Haiku 5.5, answers were 56% shorter and the hidden tests still passed.",
+    summary: "shorter OpenCode answers",
   },
-  {
-    href: "https://github.com/t128n/torbit",
-    name: "torbit",
-    stack: "Go",
-    summary:
-      "Windows builds of Orbit with a native service and GitHub Enterprise support. An ordered patch series on a pinned upstream release keeps the fork small enough to maintain.",
-  },
+  { href: "https://github.com/t128n/torbit", name: "torbit", summary: "Orbit for Windows" },
 ];
+
+// The first sentence says who; the rest reads as secondary.
+const leadEnd = description.indexOf(". ") + 1;
 ---
 
 <Base title={title} description={description}>
@@ -62,22 +49,30 @@ const projects = [
     })}
   />
 
-  <h1 class="text-2xl font-semibold tracking-tight">{site.author}</h1>
-  <p class="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-foreground/80">{description}</p>
+  <header class="intro">
+    <h1>{site.author}</h1>
+    <p>{description.slice(0, leadEnd)}<span class="dim">{description.slice(leadEnd)}</span></p>
+    <nav class="links" aria-label="Elsewhere">
+      {
+        links.map((link) => (
+          <a href={link.href} rel={link.rel}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </header>
 
-  <section class="mt-10" aria-labelledby="projects-heading">
-    <h2 id="projects-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">Projects</h2>
-    <ul>
+  <section aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Projects</h2>
+    <ul class="rows">
       {
         projects.map((project) => (
-          <li class="border-b border-border/60 py-3">
-            <div class="flex items-baseline justify-between gap-4">
-              <a class="font-medium underline-offset-4 hover:underline" href={project.href}>
-                {project.name}
-              </a>
-              <span class="shrink-0 text-sm text-muted-foreground">{project.stack}</span>
-            </div>
-            <p class="mt-1 max-w-[56ch] text-[15px] leading-relaxed text-muted-foreground">{project.summary}</p>
+          <li>
+            <a href={project.href}>
+              <strong>{project.name}</strong>
+              <span>{project.summary}</span>
+            </a>
           </li>
         ))
       }
@@ -86,23 +81,16 @@ const projects = [
 
   {
     notes.length > 0 && (
-      <section class="mt-10" aria-labelledby="notes-heading">
-        <h2 id="notes-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">
-          <a class="hover:text-foreground" href="/notes/">
-            {site.notes.title} →
-          </a>
-        </h2>
-        <ol>
+      <section aria-labelledby="notes-heading">
+        <h2 id="notes-heading">{site.notes.title}</h2>
+        <ol class="rows">
           {notes.map((note) => (
-            <li class="border-b border-border/60">
-              <a class="group flex items-baseline justify-between gap-4 py-2.5" href={noteUrl(note)}>
-                <span class="underline-offset-4 group-hover:underline">{noteExcerpt(note)}</span>
-                <time
-                  class="shrink-0 text-sm text-muted-foreground tabular-nums"
-                  datetime={note.data.publishedAt.toISOString()}
-                >
+            <li>
+              <a href={noteUrl(note)}>
+                <time datetime={note.data.publishedAt.toISOString()}>
                   {formatDate(note.data.publishedAt, "medium")}
                 </time>
+                <strong>{noteExcerpt(note)}</strong>
               </a>
             </li>
           ))}
@@ -110,20 +98,4 @@ const projects = [
       </section>
     )
   }
-
-  <section class="mt-10" aria-labelledby="elsewhere-heading">
-    <h2 id="elsewhere-heading" class="mb-1.5 text-[13px] font-medium text-muted-foreground">Elsewhere</h2>
-    <p class="text-muted-foreground">
-      {
-        links.map((link, index) => (
-          <>
-            {index > 0 && " · "}
-            <a class="text-foreground underline-offset-4 hover:underline" href={link.href} rel={link.rel}>
-              {link.label}
-            </a>
-          </>
-        ))
-      }
-    </p>
-  </section>
 </Base>

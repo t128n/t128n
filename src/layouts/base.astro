@@ -1,5 +1,4 @@
 ---
-import "@/styles/global.css";
 import "@/styles/site.css";
 
 import Header from "@/components/header.astro";
@@ -39,14 +38,8 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline>
-      const scheme = matchMedia("(prefers-color-scheme: dark)");
-      const apply = () => document.documentElement.classList.toggle("dark", scheme.matches);
-      apply();
-      scheme.addEventListener("change", apply);
-    </script>
 
     {description && <meta name="description" content={description} />}
     <meta name="author" content={site.author} />
@@ -82,14 +75,11 @@ const ogImage = new URL(`/og/${ogSlug(Astro.url.pathname)}.jpg`, Astro.site ?? s
 
     <slot name="head" />
   </head>
-  <body class="antialiased">
-    <a
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:border focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
-      href="#main-content">Skip to content</a
-    >
-    <div class="mx-auto w-full max-w-2xl px-6 py-10 sm:py-14">
+  <body>
+    <a class="skip" href="#main-content">Skip to content</a>
+    <div class="page">
       <Header />
-      <main id="main-content" tabindex="-1" class="mt-10 outline-none">
+      <main id="main-content" tabindex="-1">
         <slot />
       </main>
     </div>

@@ -12,11 +12,11 @@ const { note } = Astro.props;
 const { Content } = await render(note);
 ---
 
-<article>
+<article class="note">
+  <a href={noteUrl(note)}>
+    <time datetime={note.data.publishedAt.toISOString()}>{formatDate(note.data.publishedAt, "medium")}</time>
+  </a>
   <div class="prose">
     <Content />
   </div>
-  <a class="mt-2 inline-block text-[13px] text-muted-foreground hover:text-foreground" href={noteUrl(note)}>
-    <time datetime={note.data.publishedAt.toISOString()}>{formatDate(note.data.publishedAt, "medium")}</time>
-  </a>
 </article>

@@ -12,10 +12,10 @@ const posts = publishedPosts(await getCollection("blog"));
 ---
 
 <Base title={title} description={description}>
-  <h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
-  <p class="mt-2 max-w-[56ch] text-muted-foreground">{description}</p>
-
-  <div class="mt-8">
-    {posts.length === 0 ? <p class="text-muted-foreground">No posts yet.</p> : <PostList posts={posts} />}
+  <div class="intro">
+    <h1 class="title">{title}</h1>
+    <p class="dim">{description}</p>
   </div>
+
+  {posts.length === 0 ? <p class="dim">No posts yet.</p> : <PostList posts={posts} />}
 </Base>
