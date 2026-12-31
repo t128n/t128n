@@ -25,14 +25,14 @@ const paths = posts.map((post) => ({ params: { slug: postSlug(post) } }));
 
 `src/layouts/base.astro` is the HTML shell. It loads the site stylesheet, renders the document head, the skip link, the header, and the main landmark with its single narrow column (45rem). The stylesheet follows `prefers-color-scheme` without a script.
 
-It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, and `noindex`. Every page but the homepage shows the header; there is no footer.
+It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noindex`, and `image`. Every page but the homepage shows the header; there is no footer.
 
 ## Shared components
 
 `src/components/header.astro` renders the author name linking home and a link to the notes. The homepage skips it, because its heading is the name.
 `src/components/post-list.astro` renders the writing rows (date, then title) used on the blog index.
 
-The homepage shows the author name as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
+The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 
@@ -42,7 +42,7 @@ The layout also emits a `BlogPosting` JSON-LD block and the Open Graph article t
 
 ## Social images
 
-Every page that exports a `title` gets an Open Graph image from `/og/<slug>.jpg`. The image is generated at build time from the page title and description.
+Every page that exports a `title` gets an Open Graph image from `/og/<slug>.jpg`. The image is generated at build time from the page title and description. The homepage exports no `title`: it passes its own card, `public/assets/card.jpg`, to the layout as `image`.
 
 ```ts
 import { generateOgSvg, renderOgImage } from "@/lib/og";

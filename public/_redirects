@@ -3,3 +3,6 @@
 /writing/ /blog/ 301
 
 /writing/* /blog/:splat/ 301
+
+# The photo moved to /assets/ with the other images.
+/t128n.png /assets/t128n.png 301

@@ -11,13 +11,19 @@ The whole design is `src/styles/site.css`: plain CSS, no framework, no build plu
 
 ## Look
 
-One narrow column of Geist Variable text at a small size, set tight. Geist Mono is used only for `code`, `kbd`, `pre`, and `samp`. There are no rules, shadows, or cards: spacing and a dimmed second colour carry the hierarchy. Links are amber, the only colour on the page.
+One narrow column of Geist Variable text at a small size, set tight. Geist Mono is used only for `code`, `kbd`, `pre`, and `samp`. There are no rules, shadows, or cards: spacing and a dimmed second colour carry the hierarchy. Links are amber, the only colour in the interface; the clay images bring their own.
 
 Each colour token holds both schemes through `light-dark()`, and `color-scheme: light dark` on `:root` picks one from `prefers-color-scheme`. There is no script and no toggle. Shiki uses the `github-light` and `github-dark` dual themes; a media query switches the code colours.
 
 ## Rows
 
 Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices.
+
+## Images
+
+Every image lives in `public/assets/` and is served under `/assets/` with a stable URL, such as `/assets/portrait.png`. The PNG files are the full renders; pages load the small WebP versions. On the homepage, `.emoji` sets the avatar and the project icons at emoji size after the name they belong to. The 404 page shows one scene.
+
+The avatar turns while the name is hovered, and a project icon moves while its row is active. A small script in `src/pages/index.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link or heading plays while that whole element is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
 
 ## Reading flow
 
