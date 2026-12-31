@@ -1,4 +1,5 @@
 ---
+import lost from "@/assets/clay/404.webp";
 import Base from "@/layouts/base.astro";
 
 export const title = "404";
@@ -10,4 +11,11 @@ export const description = "This page does not exist.";
     <h1 class="title">404</h1>
     <p class="dim">Nothing here. <a href="/">Go back home</a>.</p>
   </div>
+  <img
+    class="lost"
+    src={lost.src}
+    width={lost.width}
+    height={lost.height}
+    alt="A clay figure crawls under a desk with a torch while the missing page leans on the desk leg on the other side."
+  />
 </Base>

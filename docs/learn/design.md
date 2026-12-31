@@ -11,13 +11,19 @@ The whole design is `src/styles/site.css`: plain CSS, no framework, no build plu
 
 ## Look
 
-One narrow column of Geist Variable text at a small size, set tight. Geist Mono is used only for `code`, `kbd`, `pre`, and `samp`. There are no rules, shadows, or cards: spacing and a dimmed second colour carry the hierarchy. Links are amber, the only colour on the page.
+One narrow column of Geist Variable text at a small size, set tight. Geist Mono is used only for `code`, `kbd`, `pre`, and `samp`. There are no rules, shadows, or cards: spacing and a dimmed second colour carry the hierarchy. Links are amber, the only colour in the interface; the clay images bring their own.
 
 Each colour token holds both schemes through `light-dark()`, and `color-scheme: light dark` on `:root` picks one from `prefers-color-scheme`. There is no script and no toggle. Shiki uses the `github-light` and `github-dark` dual themes; a media query switches the code colours.
 
 ## Rows
 
-Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices.
+Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices. Project rows add an icon column through `.projects`.
+
+## Images
+
+The clay images live in `src/assets/clay/`. The homepage shows the avatar and one icon per project, and the 404 page shows one scene. Astro gives each file a hashed URL, so a new version is never served from an old cache.
+
+The avatar turns while a mouse is over it. A small script in `src/pages/index.astro` loads the animation on the first hover and swaps it in once it is decoded. It does nothing on a device without hover or when the reader prefers reduced motion.
 
 ## Reading flow
 

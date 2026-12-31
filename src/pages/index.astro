@@ -1,12 +1,20 @@
 ---
 import { getCollection } from "astro:content";
+import avatar from "@/assets/clay/avatar.webp";
+import avatarSpin from "@/assets/clay/avatar-spin.webp";
+import card from "@/assets/clay/card.jpg";
+import concise from "@/assets/clay/concise.webp";
+import packy from "@/assets/clay/packy.webp";
+import shelves from "@/assets/clay/shelves.webp";
+import torbit from "@/assets/clay/torbit.webp";
 import Base from "@/layouts/base.astro";
 import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { formatDate } from "@/lib/posts";
 import { site } from "@/lib/site";
 
-export const title = site.author;
-export const description = site.description;
+// Not exported: the homepage has its own social card, so the OG route skips it.
+const title = site.author;
+const description = site.description;
 
 const links = [
   { href: site.social.github, label: "GitHub", rel: "me" },
@@ -17,25 +25,44 @@ const links = [
 const notes = publishedNotes(await getCollection("notes")).slice(0, 3);
 
 const projects = [
-  { href: "https://packy.js.org", name: "packy", summary: "npm packages for offline machines" },
+  {
+    href: "https://packy.js.org",
+    icon: packy,
+    name: "packy",
+    summary: "npm packages for offline machines",
+  },
   {
     href: "https://opencode-shelves.t128n.dev/",
+    icon: shelves,
     name: "opencode-shelves",
     summary: "an inbox sidebar for OpenCode",
   },
   {
     href: "https://opencode-concise.t128n.dev/",
+    icon: concise,
     name: "opencode-concise",
     summary: "shorter OpenCode answers",
   },
-  { href: "https://github.com/t128n/torbit", name: "torbit", summary: "Orbit for Windows" },
+  {
+    href: "https://github.com/t128n/torbit",
+    icon: torbit,
+    name: "torbit",
+    summary: "Orbit for Windows",
+  },
 ];
 
 // The first sentence says who; the rest reads as secondary.
 const leadEnd = description.indexOf(". ") + 1;
 ---
 
-<Base title={title} description={description}>
+<Base
+  title={title}
+  description={description}
+  image={{
+    src: card.src,
+    alt: `${site.author}, ${site.title}. A clay figure works on a laptop beside a desk lamp.`,
+  }}
+>
   <script
     is:inline
     slot="head"
@@ -49,7 +76,16 @@ const leadEnd = description.indexOf(". ") + 1;
     })}
   />
 
-  <header class="intro">
+  <header class="intro intro-home">
+    <img
+      class="avatar"
+      src={avatar.src}
+      data-spin={avatarSpin.src}
+      width="112"
+      height="112"
+      alt={`Clay figure of ${site.author} with a headset and a mug`}
+      decoding="sync"
+    />
     <h1>{site.author}</h1>
     <p>{description.slice(0, leadEnd)}<span class="dim">{description.slice(leadEnd)}</span></p>
     <nav class="links" aria-label="Elsewhere">
@@ -65,11 +101,12 @@ const leadEnd = description.indexOf(". ") + 1;
 
   <section aria-labelledby="projects-heading">
     <h2 id="projects-heading">Projects</h2>
-    <ul class="rows">
+    <ul class="rows projects">
       {
         projects.map((project) => (
           <li>
             <a href={project.href}>
+              <img src={project.icon.src} width="48" height="48" alt="" />
               <strong>{project.name}</strong>
               <span>{project.summary}</span>
             </a>
@@ -98,4 +135,55 @@ const leadEnd = description.indexOf(". ") + 1;
       </section>
     )
   }
+
+  <script>
+    // Turn the avatar while a mouse is over it. The file loads on the first hover.
+    const avatar = document.querySelector<HTMLImageElement>(".avatar[data-spin]");
+    const canTurn = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+
+    if (avatar) {
+      // The copy keeps the still image in memory, so it returns without a reload.
+      const still = avatar.cloneNode() as HTMLImageElement;
+      let spin: Promise<Blob> | undefined;
+      let hovered = false;
+      let turn = "";
+
+      const stop = () => {
+        hovered = false;
+        avatar.src = still.src;
+        URL.revokeObjectURL(turn);
+        turn = "";
+      };
+
+      const start = async () => {
+        if (!canTurn.matches) return;
+        hovered = true;
+        spin ??= fetch(avatar.dataset.spin!).then((response) => {
+          if (!response.ok) throw new Error(`Avatar turn: ${response.status}`);
+          return response.blob();
+        });
+
+        let blob: Blob;
+        try {
+          blob = await spin;
+        } catch {
+          spin = undefined; // Keep the still image; the next hover tries again.
+          return;
+        }
+        if (!hovered || turn) return;
+
+        // A new URL per hover restarts the turn at the frame that matches the still image.
+        const url = URL.createObjectURL(blob);
+        turn = url;
+        const next = new Image();
+        next.src = url;
+        await next.decode().catch(() => {});
+        if (turn === url && next.naturalWidth) avatar.src = url;
+      };
+
+      avatar.addEventListener("pointerenter", start);
+      avatar.addEventListener("pointerleave", stop);
+      canTurn.addEventListener("change", stop);
+    }
+  </script>
 </Base>

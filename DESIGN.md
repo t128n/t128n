@@ -7,14 +7,18 @@ and one plain stylesheet. There is no CSS framework and no component library.
 
 - One narrow column of small, tightly set text. Spacing and a dimmed second
   colour carry the hierarchy: no rules, shadows, or cards.
-- Amber links are the only colour.
+- Amber links are the only colour in the interface. The clay images bring their
+  own warm palette and appear only on the homepage and the 404 page.
+- Images stay small and inside the column: no full-width hero, no images on
+  notes, no icons for the GitHub, X, and Email links.
 - Geist Variable for text; Geist Mono only for `code`, `kbd`, `pre`, `samp`.
 - Light and dark follow the system preference. There is no toggle.
 
 ## Foundation
 
-- Astro static site generation. Pages ship no JavaScript; `/glyphs/` adds its
-  own script.
+- Astro static site generation. Pages ship no JavaScript, with two exceptions:
+  the homepage has a small script for the avatar turn, and `/glyphs/` adds its
+  own.
 - Astro content collections for blog articles and notes.
 - `src/styles/site.css` is the whole design: tokens as custom properties, the
   page shell, the two-column rows, the Markdown `.prose` flow, Shiki code
@@ -32,9 +36,9 @@ and one plain stylesheet. There is no CSS framework and no component library.
 - One narrow centred column (45rem).
 - Every page but the homepage starts with the author name linking home and a
   "Notes" link (`src/components/header.astro`). No footer.
-- Home (`/`): the author name as the heading, a one-paragraph intro, the
+- Home (`/`): the avatar beside the author name as the heading, a one-paragraph intro, the
   GitHub, X, and Email links, a "Projects" label with indented two-column rows
-  (name, short summary), and the three latest notes (date, excerpt) once one is
+  (icon, name, short summary), and the three latest notes (date, excerpt) once one is
   published. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
@@ -43,7 +47,19 @@ and one plain stylesheet. There is no CSS framework and no component library.
   "← All notes" link.
 - Article: date line (published and updated), title, optional description, the
   `.prose` reading flow, then an "← All writing" link.
-- `/glyphs/` (unlisted tool) and `/404/` use the same tokens.
+- `/glyphs/` (unlisted tool) and `/404/` use the same tokens. The 404 page shows
+  one image under its text.
+
+## Images
+
+- The clay images live in `src/assets/clay/` and come from
+  [t128n/assets](https://github.com/t128n/assets).
+- Every image sets `width` and `height`. An icon beside a visible name has an
+  empty `alt`.
+- The avatar turns while a mouse is over it. The animation loads on the first
+  hover, and never on a device without hover or with reduced motion.
+- The homepage uses `card.jpg` as its social image. Every other page keeps its
+  generated one.
 
 ## Content
 
