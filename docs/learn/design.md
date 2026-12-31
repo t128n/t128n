@@ -21,7 +21,7 @@ Projects, latest notes, and the writing list share `.rows`: an indented list whe
 
 ## Images
 
-Every image lives in `public/assets/` and is served under `/assets/` with a stable URL, such as `/assets/portrait.png`. The PNG files are the full renders; pages load the small WebP versions. The homepage shows the portrait beside the intro, and `.emoji` sets the avatar and the project icons at emoji size after the name they belong to. The 404 page shows one scene.
+Every image lives in `public/assets/` and is served under `/assets/` with a stable URL, such as `/assets/portrait.png`. The PNG files are the full renders; pages load the small WebP versions. On the homepage, `.emoji` sets the avatar and the project icons at emoji size after the name they belong to. The 404 page shows one scene.
 
 The avatar turns while the name is hovered, and a project icon moves while its row is active. A small script in `src/pages/index.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link or heading plays while that whole element is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
 
