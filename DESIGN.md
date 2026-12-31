@@ -36,9 +36,10 @@ and one plain stylesheet. There is no CSS framework and no component library.
 - One narrow centred column (45rem).
 - Every page but the homepage starts with the author name linking home and a
   "Notes" link (`src/components/header.astro`). No footer.
-- Home (`/`): the avatar beside the author name as the heading, a one-paragraph intro, the
+- Home (`/`): the portrait, the author name with the avatar as the
+  heading, a one-paragraph intro, the
   GitHub, X, and Email links, a "Projects" label with indented two-column rows
-  (icon, name, short summary), and the three latest notes (date, excerpt) once one is
+  (name with its icon, short summary), and the three latest notes (date, excerpt) once one is
   published. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
@@ -52,11 +53,14 @@ and one plain stylesheet. There is no CSS framework and no component library.
 
 ## Images
 
-- The clay images live in `src/assets/clay/` and come from
+- Images live in `public/assets/` and keep stable URLs such as
+  `/assets/portrait.png`. The clay images come from
   [t128n/assets](https://github.com/t128n/assets).
+- The avatar and the project icons are the size of an emoji (24px) and follow the
+  name they belong to. The portrait is the only larger image on the homepage.
 - Every image sets `width` and `height`. An icon beside a visible name has an
   empty `alt`.
-- The avatar turns while a mouse is over it. A project icon moves while its row
+- The avatar turns while the name is hovered. A project icon moves while its row
   is hovered or has keyboard focus. Each animation loads the first time it plays,
   and never on a device without hover or with reduced motion.
 - The homepage uses `card.jpg` as its social image. Every other page keeps its

@@ -17,13 +17,13 @@ Each colour token holds both schemes through `light-dark()`, and `color-scheme: 
 
 ## Rows
 
-Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices. Project rows add an icon column through `.projects`.
+Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices.
 
 ## Images
 
-The clay images live in `src/assets/clay/`. The homepage shows the avatar and one icon per project, and the 404 page shows one scene. Astro gives each file a hashed URL, so a new version is never served from an old cache.
+Every image lives in `public/assets/` and is served under `/assets/` with a stable URL, such as `/assets/portrait.png`. The PNG files are the full renders; pages load the small WebP versions. The homepage shows the portrait beside the intro, and `.emoji` sets the avatar and the project icons at emoji size after the name they belong to. The 404 page shows one scene.
 
-The avatar turns while a mouse is over it, and a project icon moves while its row is active. A small script in `src/pages/index.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link plays while the whole link is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
+The avatar turns while the name is hovered, and a project icon moves while its row is active. A small script in `src/pages/index.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link or heading plays while that whole element is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
 
 ## Reading flow
 

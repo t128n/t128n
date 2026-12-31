@@ -1,16 +1,5 @@
 ---
 import { getCollection } from "astro:content";
-import avatar from "@/assets/clay/avatar.webp";
-import avatarSpin from "@/assets/clay/avatar-spin.webp";
-import card from "@/assets/clay/card.jpg";
-import concise from "@/assets/clay/concise.webp";
-import conciseHover from "@/assets/clay/concise-hover.webp";
-import packy from "@/assets/clay/packy.webp";
-import packyHover from "@/assets/clay/packy-hover.webp";
-import shelves from "@/assets/clay/shelves.webp";
-import shelvesHover from "@/assets/clay/shelves-hover.webp";
-import torbit from "@/assets/clay/torbit.webp";
-import torbitHover from "@/assets/clay/torbit-hover.webp";
 import Base from "@/layouts/base.astro";
 import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { formatDate } from "@/lib/posts";
@@ -31,29 +20,25 @@ const notes = publishedNotes(await getCollection("notes")).slice(0, 3);
 const projects = [
   {
     href: "https://packy.js.org",
-    icon: packy,
-    iconHover: packyHover,
+    icon: "packy",
     name: "packy",
     summary: "npm packages for offline machines",
   },
   {
     href: "https://opencode-shelves.t128n.dev/",
-    icon: shelves,
-    iconHover: shelvesHover,
+    icon: "shelves",
     name: "opencode-shelves",
     summary: "an inbox sidebar for OpenCode",
   },
   {
     href: "https://opencode-concise.t128n.dev/",
-    icon: concise,
-    iconHover: conciseHover,
+    icon: "concise",
     name: "opencode-concise",
     summary: "shorter OpenCode answers",
   },
   {
     href: "https://github.com/t128n/torbit",
-    icon: torbit,
-    iconHover: torbitHover,
+    icon: "torbit",
     name: "torbit",
     summary: "Orbit for Windows",
   },
@@ -67,7 +52,7 @@ const leadEnd = description.indexOf(". ") + 1;
   title={title}
   description={description}
   image={{
-    src: card.src,
+    src: "/assets/card.jpg",
     alt: `${site.author}, ${site.title}. A clay figure works on a laptop beside a desk lamp.`,
   }}
 >
@@ -80,21 +65,31 @@ const leadEnd = description.indexOf(". ") + 1;
       "@type": "Person",
       name: site.author,
       url: `${site.url}/`,
+      image: `${site.url}/assets/portrait.png`,
       sameAs: [site.social.github, site.social.x],
     })}
   />
 
   <header class="intro intro-home">
     <img
-      class="avatar"
-      src={avatar.src}
-      data-hover={avatarSpin.src}
+      class="portrait"
+      src="/assets/portrait.webp"
       width="112"
       height="112"
-      alt={`Clay figure of ${site.author} with a headset and a mug`}
-      decoding="sync"
+      alt={`Clay portrait of ${site.author}`}
     />
-    <h1>{site.author}</h1>
+    <h1>
+      {site.author}
+      <img
+        class="emoji"
+        src="/assets/avatar.webp"
+        data-hover="/assets/avatar-spin.webp"
+        width="24"
+        height="24"
+        alt=""
+        decoding="sync"
+      />
+    </h1>
     <p>{description.slice(0, leadEnd)}<span class="dim">{description.slice(leadEnd)}</span></p>
     <nav class="links" aria-label="Elsewhere">
       {
@@ -109,13 +104,23 @@ const leadEnd = description.indexOf(". ") + 1;
 
   <section aria-labelledby="projects-heading">
     <h2 id="projects-heading">Projects</h2>
-    <ul class="rows projects">
+    <ul class="rows">
       {
         projects.map((project) => (
           <li>
             <a href={project.href}>
-              <img src={project.icon.src} data-hover={project.iconHover.src} width="48" height="48" alt="" />
-              <strong>{project.name}</strong>
+              <strong>
+                {project.name}
+                <img
+                  class="emoji"
+                  src={`/assets/${project.icon}.webp`}
+                  data-hover={`/assets/${project.icon}-hover.webp`}
+                  width="24"
+                  height="24"
+                  alt=""
+                  decoding="sync"
+                />
+              </strong>
               <span>{project.summary}</span>
             </a>
           </li>
@@ -145,12 +150,11 @@ const leadEnd = description.indexOf(". ") + 1;
   }
 
   <script>
-    // Play an image's `data-hover` animation while its link, or the image itself when it
-    // has none, is hovered or has keyboard focus. The file loads on the first such moment.
+    // Play an image's `data-hover` animation while its link or heading is hovered or has keyboard focus. The file loads on the first such moment.
     const canPlay = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
 
     for (const image of document.querySelectorAll<HTMLImageElement>("img[data-hover]")) {
-      const trigger = image.closest("a") ?? image;
+      const trigger = image.closest("a, h1") ?? image;
       // The copy keeps the still image in memory, so it returns without a reload.
       const still = image.cloneNode() as HTMLImageElement;
       let animation: Promise<Blob> | undefined;
