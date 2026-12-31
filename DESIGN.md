@@ -17,7 +17,7 @@ and one plain stylesheet. There is no CSS framework and no component library.
 ## Foundation
 
 - Astro static site generation. Pages ship no JavaScript, with two exceptions:
-  the homepage has a small script for the avatar turn, and `/glyphs/` adds its
+  the homepage has a small script for the hover animations, and `/glyphs/` adds its
   own.
 - Astro content collections for blog articles and notes.
 - `src/styles/site.css` is the whole design: tokens as custom properties, the
@@ -56,8 +56,9 @@ and one plain stylesheet. There is no CSS framework and no component library.
   [t128n/assets](https://github.com/t128n/assets).
 - Every image sets `width` and `height`. An icon beside a visible name has an
   empty `alt`.
-- The avatar turns while a mouse is over it. The animation loads on the first
-  hover, and never on a device without hover or with reduced motion.
+- The avatar turns while a mouse is over it. A project icon moves while its row
+  is hovered or has keyboard focus. Each animation loads the first time it plays,
+  and never on a device without hover or with reduced motion.
 - The homepage uses `card.jpg` as its social image. Every other page keeps its
   generated one.
 
