@@ -23,7 +23,7 @@ Projects, latest notes, and the writing list share `.rows`: an indented list whe
 
 The clay images live in `src/assets/clay/`. The homepage shows the avatar and one icon per project, and the 404 page shows one scene. Astro gives each file a hashed URL, so a new version is never served from an old cache.
 
-The avatar turns while a mouse is over it. A small script in `src/pages/index.astro` loads the animation on the first hover and swaps it in once it is decoded. It does nothing on a device without hover or when the reader prefers reduced motion.
+The avatar turns while a mouse is over it. A small script in `src/pages/index.astro` loads the animation on the first hover and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link plays while the whole link is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
 
 ## Reading flow
 

@@ -80,7 +80,7 @@ const leadEnd = description.indexOf(". ") + 1;
     <img
       class="avatar"
       src={avatar.src}
-      data-spin={avatarSpin.src}
+      data-hover={avatarSpin.src}
       width="112"
       height="112"
       alt={`Clay figure of ${site.author} with a headset and a mug`}
@@ -137,53 +137,72 @@ const leadEnd = description.indexOf(". ") + 1;
   }
 
   <script>
-    // Turn the avatar while a mouse is over it. The file loads on the first hover.
-    const avatar = document.querySelector<HTMLImageElement>(".avatar[data-spin]");
-    const canTurn = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+    // Play an image's `data-hover` animation while its link, or the image itself when it
+    // has none, is hovered or has keyboard focus. The file loads on the first such moment.
+    const canPlay = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
 
-    if (avatar) {
+    for (const image of document.querySelectorAll<HTMLImageElement>("img[data-hover]")) {
+      const trigger = image.closest("a") ?? image;
       // The copy keeps the still image in memory, so it returns without a reload.
-      const still = avatar.cloneNode() as HTMLImageElement;
-      let spin: Promise<Blob> | undefined;
+      const still = image.cloneNode() as HTMLImageElement;
+      let animation: Promise<Blob> | undefined;
       let hovered = false;
-      let turn = "";
+      let focused = false;
+      let playing = "";
 
-      const stop = () => {
-        hovered = false;
-        avatar.src = still.src;
-        URL.revokeObjectURL(turn);
-        turn = "";
-      };
+      const active = () => canPlay.matches && (hovered || focused);
 
-      const start = async () => {
-        if (!canTurn.matches) return;
-        hovered = true;
-        spin ??= fetch(avatar.dataset.spin!).then((response) => {
-          if (!response.ok) throw new Error(`Avatar turn: ${response.status}`);
+      const play = async () => {
+        animation ??= fetch(image.dataset.hover!).then((response) => {
+          if (!response.ok) throw new Error(`Hover animation: ${response.status}`);
           return response.blob();
         });
 
         let blob: Blob;
         try {
-          blob = await spin;
+          blob = await animation;
         } catch {
-          spin = undefined; // Keep the still image; the next hover tries again.
+          animation = undefined; // Keep the still image; the next hover tries again.
           return;
         }
-        if (!hovered || turn) return;
+        if (!active() || playing) return;
 
-        // A new URL per hover restarts the turn at the frame that matches the still image.
+        // A new URL each time restarts the animation at the frame that matches the still image.
         const url = URL.createObjectURL(blob);
-        turn = url;
+        playing = url;
         const next = new Image();
         next.src = url;
         await next.decode().catch(() => {});
-        if (turn === url && next.naturalWidth) avatar.src = url;
+        if (playing === url && next.naturalWidth) image.src = url;
       };
 
-      avatar.addEventListener("pointerenter", start);
-      avatar.addEventListener("pointerleave", stop);
-      canTurn.addEventListener("change", stop);
+      const update = () => {
+        if (active()) {
+          void play();
+        } else if (playing) {
+          image.src = still.src;
+          URL.revokeObjectURL(playing);
+          playing = "";
+        }
+      };
+
+      trigger.addEventListener("pointerenter", () => {
+        hovered = true;
+        update();
+      });
+      trigger.addEventListener("pointerleave", () => {
+        hovered = false;
+        update();
+      });
+      trigger.addEventListener("focus", () => {
+        focused = trigger.matches(":focus-visible");
+        update();
+      });
+      trigger.addEventListener("blur", () => {
+        focused = false;
+        update();
+      });
+      canPlay.addEventListener("change", update);
     }
   </script>
 </Base>
