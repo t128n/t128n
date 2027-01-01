@@ -32,7 +32,7 @@ It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noi
 `src/components/header.astro` renders the author name linking home and a link to the notes. The homepage skips it, because its heading is the name.
 `src/components/post-list.astro` renders the writing rows (date, then title) used on the blog index.
 
-The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
+The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, a last row that only says "coming soon" beside an icon, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 
@@ -42,22 +42,16 @@ The layout also emits a `BlogPosting` JSON-LD block and the Open Graph article t
 
 ## Social images
 
-Every page that exports a `title` gets an Open Graph image from `/og/<slug>.jpg`. The image is generated at build time from the page title and description. The homepage exports no `title`: it passes its own card, `public/assets/card.jpg`, to the layout as `image`.
+Every page that exports a `title` gets an Open Graph image from `/og/<slug>.jpg`. The image is generated at build time: the clay figure holds up a page with the title on it. Posts, notes, and all other pages share this design. A note has no title, so its excerpt stands in. The description is not drawn, because the apps that show a preview print it next to the image. The homepage exports no `title`: it passes its own card, `public/assets/card.jpg`, to the layout as `image`.
 
 ```ts
 import { generateOgSvg, renderOgImage } from "@/lib/og";
 
-const svg: string = generateOgSvg({
-  title: "Pages and layouts",
-  description: "The route model and the HTML shell.",
-});
-const jpeg: Uint8Array = await renderOgImage({
-  title: "Pages and layouts",
-  description: "The route model and the HTML shell.",
-});
+const svg: string = generateOgSvg({ title: "Pages and layouts" });
+const jpeg: Uint8Array = await renderOgImage({ title: "Pages and layouts" });
 ```
 
-[`generateOgSvg`](../reference/og.md#generateogsvg) wraps the title and description to the template. [`renderOgImage`](../reference/og.md#renderogimage) rasterises the SVG to a 1200-pixel-wide JPEG. [`ogSlug`](../reference/og.md#ogslug) turns a pathname into the slug under `/og/`; the layout and the route both call it, so an advertised image URL always names a generated file. A static page must export `title`, while a post gets its key from [`postSlug`](../reference/posts.md#postslug) through [`postUrl`](../reference/posts.md#posturl).
+[`generateOgSvg`](../reference/og.md#generateogsvg) fits the title to the template. [`renderOgImage`](../reference/og.md#renderogimage) rasterises the SVG to a 1200×630 JPEG. [`ogSlug`](../reference/og.md#ogslug) turns a pathname into the slug under `/og/`; the layout and the route both call it, so an advertised image URL always names a generated file. A static page must export `title`, while a post gets its key from [`postSlug`](../reference/posts.md#postslug) through [`postUrl`](../reference/posts.md#posturl).
 
 ## What it unlocks
 

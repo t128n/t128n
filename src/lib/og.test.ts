@@ -70,47 +70,71 @@ describe("og path collision guard", () => {
   it("keeps distinct pathnames", () => {
     expect(
       collectOgPages([
-        { pathname: "/", title: "Home", description: "The landing page." },
+        { pathname: "/", title: "Home" },
         { pathname: "/blog/hello/", title: "Hello" },
       ]),
     ).toEqual([
-      { slug: "index", title: "Home", description: "The landing page." },
-      { slug: "blog-hello", title: "Hello", description: undefined },
+      { slug: "index", title: "Home" },
+      { slug: "blog-hello", title: "Hello" },
     ]);
   });
 });
 
-describe("og image generation", () => {
-  it("generates valid SVG with escaped title and default metadata", () => {
-    const svg = generateOgSvg({
-      title: "Hello & <World>",
-      description: "Testing SVG output & escaping",
-    });
+/** The title lines and their font size in a generated SVG. */
+function titleOf(svg: string): { fontSize: number; lines: string[] } {
+  const group = svg.match(/<g transform[^>]*font-size="(\d+)"[^>]*>([\s\S]*?)<\/g>/)!;
+  return {
+    fontSize: Number(group[1]),
+    lines: [...group[2]!.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((match) => match[1]!),
+  };
+}
 
-    expect(svg).toContain("<svg");
-    expect(svg).toContain("</svg>");
-    expect(svg).toContain("Hello &amp; &lt;World&gt;");
-    expect(svg).toContain("Testing SVG output &amp; escaping");
+describe("og image generation", () => {
+  it("escapes the title and embeds the cover", () => {
+    const svg = generateOgSvg({ title: "Hello & <World>" });
+
+    expect(titleOf(svg).lines).toEqual(["Hello &amp; &lt;World&gt;"]);
+    expect(svg).toContain('href="data:image/jpeg;base64,');
   });
 
-  it("handles title-only generation without description", () => {
-    const svg = generateOgSvg({
-      title: "Title Only Page",
-    });
+  it("sets a longer title smaller and keeps every word", () => {
+    const title = "Benchmarked my two-line concise prompt: 42% shorter answers";
+    const short = titleOf(generateOgSvg({ title: "Notes" }));
+    const long = titleOf(generateOgSvg({ title }));
 
-    expect(svg).toContain("<svg");
-    expect(svg).toContain("Title Only Page");
-    expect(svg).not.toContain('class="desc"');
+    expect(short.lines).toEqual(["Notes"]);
+    expect(long.fontSize).toBeLessThan(short.fontSize);
+    expect(long.lines.join(" ")).toBe(title);
+  });
+
+  it("cuts a title that is too long after a whole word", () => {
+    const title = "reproducible builds without stopping a delivery ".repeat(8).trim();
+    const { lines } = titleOf(generateOgSvg({ title }));
+    const text = lines.join(" ");
+
+    expect(lines).toHaveLength(3);
+    expect(text).toEndWith("…");
+    expect(title).toStartWith(`${text.slice(0, -1)} `);
+  });
+
+  it("breaks a word that is wider than the page", () => {
+    const title = `https://example.com/${"path".repeat(15)}`;
+    const { lines } = titleOf(generateOgSvg({ title }));
+
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.join("")).toBe(title);
+  });
+
+  it("leaves out emoji, which the font cannot draw", () => {
+    expect(titleOf(generateOgSvg({ title: "Shipped 🎉 © 2026" })).lines).toEqual([
+      "Shipped © 2026",
+    ]);
   });
 
   it("renders a 1200x630 JPEG", async () => {
-    const imageBytes = await renderOgImage({
-      title: "Test Article Title",
-      description: "A short description of the test article.",
-    });
+    const imageBytes = await renderOgImage({ title: "Test Article Title" });
 
     expect(imageBytes).toBeInstanceOf(Uint8Array);
-    expect(imageBytes.length).toBeGreaterThan(0);
     expect(jpegSize(imageBytes)).toEqual({ width: 1200, height: 630 });
   });
 });
