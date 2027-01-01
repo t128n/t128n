@@ -13,7 +13,7 @@ const coverPath = resolve("src/assets/og-cover.jpg");
 // resvg cannot read the WOFF2 files the pages use. Without system fonts, every machine renders the same image.
 const font: ResvgRenderOptions["font"] = {
   loadSystemFonts: false,
-  fontFiles: [resolve("src/assets/Geist-SemiBold.ttf")],
+  fontFiles: [resolve("src/assets/Geist-Bold.ttf")],
 };
 
 /**
@@ -72,13 +72,13 @@ function escapeXml(unsafe: string): string {
 }
 
 /** The free part of the page on the cover, clear of its edges and the fingers. */
-const titleArea = { x: 80, width: 1040, centerY: 490, height: 190 };
-const titleSizes = [96, 84, 72, 64, 56, 48];
-const lineHeight = 1.12;
+const titleArea = { x: 80, width: 1040, centerY: 490, height: 205 };
+const titleSizes = [150, 128, 108, 92, 80, 70, 62, 54, 48];
+const lineHeight = 1.1;
 
 /** The width of a line at a font size, measured with the font that draws it. */
 function textWidth(text: string, fontSize: number): number {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><text font-family="Geist" font-weight="600" font-size="${fontSize}">${escapeXml(text)}</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><text font-family="Geist" font-weight="700" font-size="${fontSize}">${escapeXml(text)}</text></svg>`;
   return new Resvg(svg, { font }).getBBox()?.width ?? 0;
 }
 
@@ -155,7 +155,7 @@ export function generateOgSvg({
         (line, i) =>
           `<text x="${titleArea.x}" y="${(firstBaseline + i * leading).toFixed(1)}">${escapeXml(line)}</text>`,
       )
-      .join("\n      "),
+      .join("\n        "),
   });
 }
 

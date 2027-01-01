@@ -1,17 +1,35 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <!-- White on the cream page is pale. The shadow keeps the edges of the letters clear. -->
-  <filter id="shadow" x="-5%" y="-20%" width="110%" height="140%">
-    <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#3a1a0c" flood-opacity="0.55" />
+  <!-- Press the title into the page. The light comes from the top left, as on the cover:
+       a light edge at the bottom right, and a shadow inside the letters at the top left. -->
+  <filter id="pressed" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="1.5" dy="2" result="edge-shape" />
+    <feFlood flood-color="#ffe9c9" flood-opacity="0.4" />
+    <feComposite in2="edge-shape" operator="in" />
+    <feGaussianBlur stdDeviation="0.8" result="edge" />
+
+    <feOffset in="SourceAlpha" dx="3" dy="4" />
+    <feGaussianBlur stdDeviation="2.5" result="shadow-shape" />
+    <feFlood flood-color="#2a1006" flood-opacity="0.75" />
+    <feComposite in2="shadow-shape" operator="out" />
+    <feComposite in2="SourceAlpha" operator="in" result="shadow" />
+
+    <feMerge>
+      <feMergeNode in="edge" />
+      <feMergeNode in="SourceGraphic" />
+      <feMergeNode in="shadow" />
+    </feMerge>
   </filter>
 
   <image href="{{ cover }}" width="1200" height="630" />
 
-  <g font-family="Geist" font-weight="600" fill="#ffffff">
-    <text x="80" y="104" font-size="32">{{ site_name }}</text>
+  <g font-family="Geist" font-weight="700">
+    <text x="80" y="104" font-size="32" fill="#e8d3b5">{{ site_name }}</text>
 
-    <!-- Turned with the page that the figure holds. -->
-    <g transform="rotate(1.4 605 490)" font-size="{{ font_size }}" filter="url(#shadow)">
-      {{ title_lines }}
+    <!-- Turned with the page that the figure holds. The stroke rounds the corners of the letters. -->
+    <g filter="url(#pressed)">
+      <g transform="rotate(1.4 605 490)" font-size="{{ font_size }}" fill="#211510" stroke="#211510" stroke-width="{{ font_size | times: 0.025 }}" stroke-linejoin="round">
+        {{ title_lines }}
+      </g>
     </g>
   </g>
 </svg>
