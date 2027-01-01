@@ -48,7 +48,7 @@ and one plain stylesheet. There is no CSS framework and no component library.
 - Article: date line (published and updated), title, optional description, the
   `.prose` reading flow, then an "← All writing" link.
 - `/glyphs/` (unlisted tool) and `/404/` use the same tokens. The 404 page shows
-  one image under its text.
+  one scene under its text.
 
 ## Images
 
@@ -59,9 +59,12 @@ and one plain stylesheet. There is no CSS framework and no component library.
   name they belong to. The homepage has no larger image.
 - Every image sets `width` and `height`. An icon beside a visible name has an
   empty `alt`.
-- The avatar turns while the name is hovered. A project icon moves while its row
-  is hovered or has keyboard focus. Each animation loads the first time it plays,
-  and never on a device without hover or with reduced motion.
+- The avatar nods, blinks, and raises its mug while the name is hovered. A project
+  icon moves while its row is hovered or has keyboard focus. Each animation loads
+  the first time it plays, and never on a device without hover or with reduced
+  motion.
+- The 404 scene plays as a loop without a hover. With reduced motion the page
+  loads only the still image.
 - The homepage uses `card.jpg` as its social image. Every other page keeps its
   generated one.
 
