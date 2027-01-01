@@ -119,6 +119,22 @@ const leadEnd = description.indexOf(". ") + 1;
           </li>
         ))
       }
+      <li>
+        <div class="soon">
+          <span>
+            <img
+              class="emoji"
+              src="/assets/soon.webp"
+              data-hover="/assets/soon-hover.webp"
+              width="24"
+              height="24"
+              alt=""
+              decoding="sync"
+            />
+          </span>
+          <span>coming soon</span>
+        </div>
+      </li>
     </ul>
   </section>
 
@@ -143,11 +159,11 @@ const leadEnd = description.indexOf(". ") + 1;
   }
 
   <script>
-    // Play an image's `data-hover` animation while its link or heading is hovered or has keyboard focus. The file loads on the first such moment.
+    // Play an image's `data-hover` animation while its link, heading, or teaser row is hovered or has keyboard focus. The file loads on the first such moment.
     const canPlay = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
 
     for (const image of document.querySelectorAll<HTMLImageElement>("img[data-hover]")) {
-      const trigger = image.closest("a, h1") ?? image;
+      const trigger = image.closest("a, h1, .soon") ?? image;
       // The copy keeps the still image in memory, so it returns without a reload.
       const still = image.cloneNode() as HTMLImageElement;
       let animation: Promise<Blob> | undefined;

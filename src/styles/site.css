@@ -172,6 +172,11 @@ main:focus {
   vertical-align: middle;
 }
 
+/* No name comes first here, so pull the icon's clear padding out of the column. */
+.soon .emoji {
+  margin-left: -0.3125rem;
+}
+
 .lost {
   display: block;
   width: 100%;
@@ -189,7 +194,8 @@ main:focus {
   padding-left: 1.5rem;
 }
 
-.rows a {
+.rows a,
+.soon {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.25rem;
@@ -197,11 +203,13 @@ main:focus {
   color: var(--dim);
 }
 
-.rows a > :first-child {
+.rows a > :first-child,
+.soon > :first-child {
   flex: 0 0 10.625rem;
 }
 
-.rows a > :last-child {
+.rows a > :last-child,
+.soon > :last-child {
   flex: 1 1 16.25rem;
 }
 
@@ -215,7 +223,8 @@ main:focus {
 }
 
 @media (pointer: coarse) {
-  .rows a {
+  .rows a,
+  .soon {
     padding-block: 0.625rem;
   }
 }

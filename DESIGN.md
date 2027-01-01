@@ -8,7 +8,8 @@ and one plain stylesheet. There is no CSS framework and no component library.
 - One narrow column of small, tightly set text. Spacing and a dimmed second
   colour carry the hierarchy: no rules, shadows, or cards.
 - Amber links are the only colour in the interface. The clay images bring their
-  own warm palette and appear only on the homepage and the 404 page.
+  own warm palette and appear only on the homepage, the 404 page, and the social
+  images.
 - Images stay small and inside the column: no full-width hero, no images on
   notes, no icons for the GitHub, X, and Email links.
 - Geist Variable for text; Geist Mono only for `code`, `kbd`, `pre`, `samp`.
@@ -38,8 +39,8 @@ and one plain stylesheet. There is no CSS framework and no component library.
   "Notes" link (`src/components/header.astro`). No footer.
 - Home (`/`): the author name with the avatar as the heading, a one-paragraph intro, the
   GitHub, X, and Email links, a "Projects" label with indented two-column rows
-  (name with its icon, short summary), and the three latest notes (date, excerpt) once one is
-  published. It does not list posts or link to `/blog/`.
+  (name with its icon, short summary) that end with a "coming soon" teaser, and the
+  three latest notes (date, excerpt) once one is published. It does not list posts or link to `/blog/`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
 - Notes (`/notes/`): "Notes" heading, description, and every note in full under
@@ -65,8 +66,9 @@ and one plain stylesheet. There is no CSS framework and no component library.
   motion.
 - The 404 scene plays as a loop without a hover. With reduced motion the page
   loads only the still image.
-- The homepage uses `card.jpg` as its social image. Every other page keeps its
-  generated one.
+- The homepage uses `card.jpg` as its social image. Every other page gets
+  a generated one: the clay figure holds up a page with the title on it, set in
+  Geist.
 
 ## Content
 
