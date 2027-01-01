@@ -29,7 +29,7 @@ Turns page pathnames into the `/og/` pages the route builds. It fails the build 
 export declare function generateOgSvg(input: { title: string; siteName?: string }): string;
 ```
 
-Renders the Open Graph template, `src/assets/og.svg`, to an SVG. The background is `src/assets/og-cover.jpg`, embedded as a data URI. The title goes on the blank page that the figure holds, turned by 1.4 degrees to match it. `siteName` goes in the dark area at the top left and defaults to `site.title`.
+Renders the Open Graph template, `src/assets/og.svg`, to an SVG. The background is `src/assets/og-cover.jpg`, embedded as a data URI. The title goes on the blank page that the figure holds, in white with a soft shadow, turned by 1.4 degrees to match it. `siteName` goes in the dark area at the top left and defaults to `site.title`.
 
 The title gets the largest size between 96 and 48 pixels at which it fits: up to two lines at 64 pixels and above, up to three below. Line widths are measured with the font itself. A title that is still too long at 48 pixels ends with an ellipsis after a whole word, and a word wider than the page is broken. Emoji are left out because the font has none. Other characters that Geist lacks, such as Chinese or Japanese, show as boxes. See [social images](../learn/pages-and-layouts.md#social-images).
 
