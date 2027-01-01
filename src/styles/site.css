@@ -172,11 +172,6 @@ main:focus {
   vertical-align: middle;
 }
 
-/* No name comes first here, so pull the icon's clear padding out of the column. */
-.soon .emoji {
-  margin-left: -0.3125rem;
-}
-
 .lost {
   display: block;
   width: 100%;

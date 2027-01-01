@@ -32,7 +32,7 @@ It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noi
 `src/components/header.astro` renders the author name linking home and a link to the notes. The homepage skips it, because its heading is the name.
 `src/components/post-list.astro` renders the writing rows (date, then title) used on the blog index.
 
-The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, a last row that only says "coming soon" beside an icon, and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
+The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, a last row for a project that is "coming soon", and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 

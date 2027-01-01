@@ -17,7 +17,7 @@ Each colour token holds both schemes through `light-dark()`, and `color-scheme: 
 
 ## Rows
 
-Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices. The last project row is a teaser, `.soon`: an icon and "coming soon" in the same two columns. It is not a link, so it has no hover colour and takes no keyboard focus.
+Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices. The last project row is a teaser, `.soon`: a name with its icon, and "coming soon" in place of a summary. It is not a link, so it has no hover colour and takes no keyboard focus.
 
 ## Images
 
