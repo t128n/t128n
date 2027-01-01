@@ -10,11 +10,18 @@ export const description = "This page does not exist.";
     <h1 class="title">404</h1>
     <p class="dim">Nothing here. <a href="/">Go back home</a>.</p>
   </div>
-  <img
-    class="lost"
-    src="/assets/404.webp"
-    width="1600"
-    height="900"
-    alt="A clay figure crawls under a desk with a torch while the missing page leans on the desk leg on the other side."
-  />
+  <picture>
+    <source
+      srcset="/assets/404-loop.webp"
+      type="image/webp"
+      media="(prefers-reduced-motion: no-preference)"
+    />
+    <img
+      class="lost"
+      src="/assets/404.webp"
+      width="1600"
+      height="900"
+      alt="A clay figure crawls under a desk with a torch. The missing page is right behind the figure."
+    />
+  </picture>
 </Base>

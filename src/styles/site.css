@@ -161,7 +161,7 @@ main:focus {
   gap: 0.375rem;
 }
 
-/* As wide as its text, so the avatar turns only while the name is hovered. */
+/* As wide as its text, so the avatar moves only while the name is hovered. */
 .intro h1 {
   align-self: flex-start;
 }
@@ -173,6 +173,7 @@ main:focus {
 }
 
 .lost {
+  display: block;
   width: 100%;
   max-width: 32rem;
   height: auto;
