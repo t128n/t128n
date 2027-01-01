@@ -5,10 +5,7 @@ import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { postUrl, publishedPosts } from "@/lib/posts";
 
 // Auto-discover all static .astro pages in src/pages (excluding dynamic routes)
-const astroPages = import.meta.glob<{ title?: string; description?: string }>(
-  "/src/pages/**/*.astro",
-  { eager: true },
-);
+const astroPages = import.meta.glob<{ title?: string }>("/src/pages/**/*.astro", { eager: true });
 
 /** The published pathname for a page file: `/src/pages/blog/index.astro` is `/blog/`. */
 function pagePathname(file: string): string {
@@ -21,9 +18,7 @@ function pagePathname(file: string): string {
 
 // One image per page that exports `title`.
 const staticPages = Object.entries(astroPages).flatMap(([file, mod]) =>
-  mod.title
-    ? [{ pathname: pagePathname(file), title: mod.title, description: mod.description }]
-    : [],
+  mod.title ? [{ pathname: pagePathname(file), title: mod.title }] : [],
 );
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -32,21 +27,17 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   return collectOgPages([
     ...staticPages,
-    ...posts.map((post) => ({
-      pathname: postUrl(post),
-      title: post.data.title,
-      description: post.data.description,
-    })),
+    ...posts.map((post) => ({ pathname: postUrl(post), title: post.data.title })),
     ...notes.map((note) => ({ pathname: noteUrl(note), title: noteExcerpt(note) })),
-  ]).map(({ slug, title, description }) => ({
+  ]).map(({ slug, title }) => ({
     params: { route: `${slug}.jpg` },
-    props: { data: { title, description } },
+    props: { title },
   }));
 };
 
 export const GET: APIRoute = async ({ props }) => {
-  const { data } = props as { data: { title: string; description?: string } };
-  const imageBuffer = await renderOgImage(data);
+  const { title } = props as { title: string };
+  const imageBuffer = await renderOgImage({ title });
 
   return new Response(Buffer.from(imageBuffer), {
     headers: {

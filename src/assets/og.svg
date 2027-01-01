@@ -1,46 +1,35 @@
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <style>
-      .bg { fill: #ffffff; }
-      .site-title {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 20px;
-        font-weight: 600;
-        fill: #171717;
-      }
-      .title {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 52px;
-        font-weight: 600;
-        fill: #171717;
-        letter-spacing: -0.5px;
-      }
-      .desc {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 26px;
-        font-weight: 400;
-        fill: #70707a;
-      }
-      .colophon {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        font-size: 18px;
-        font-weight: 400;
-        fill: #70707a;
-      }
-    </style>
-  </defs>
+  <!-- Press the title into the page. The light comes from the top left, as on the cover:
+       a light edge at the bottom right, and a shadow inside the letters at the top left. -->
+  <filter id="pressed" x="-10%" y="-30%" width="120%" height="170%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="1.5" dy="2" result="edge-shape" />
+    <feFlood flood-color="#ffe9c9" flood-opacity="0.4" />
+    <feComposite in2="edge-shape" operator="in" />
+    <feGaussianBlur stdDeviation="0.8" result="edge" />
 
-  <rect width="1200" height="630" class="bg" />
+    <feOffset in="SourceAlpha" dx="3" dy="4" />
+    <feGaussianBlur stdDeviation="2.5" result="shadow-shape" />
+    <feFlood flood-color="#2a1006" flood-opacity="0.75" />
+    <feComposite in2="shadow-shape" operator="out" />
+    <feComposite in2="SourceAlpha" operator="in" result="shadow" />
 
-  <text x="100" y="85" class="site-title">{{ site_name }}</text>
+    <feMerge>
+      <feMergeNode in="edge" />
+      <feMergeNode in="SourceGraphic" />
+      <feMergeNode in="shadow" />
+    </feMerge>
+  </filter>
 
-  <text class="title">
-    {{ title_tspans }}
-  </text>
+  <image href="{{ cover }}" width="1200" height="630" />
 
-  {{ description_block }}
+  <g font-family="Geist" font-weight="700">
+    <text x="80" y="104" font-size="32" fill="#e8d3b5">{{ site_name }}</text>
 
-  <text x="100" y="565" class="colophon">
-    {{ author }}
-  </text>
+    <!-- Turned with the page that the figure holds. The stroke rounds the corners of the letters. -->
+    <g filter="url(#pressed)">
+      <g transform="rotate(1.4 605 490)" font-size="{{ font_size }}" fill="#211510" stroke="#211510" stroke-width="{{ font_size | times: 0.025 }}" stroke-linejoin="round">
+        {{ title_lines }}
+      </g>
+    </g>
+  </g>
 </svg>
