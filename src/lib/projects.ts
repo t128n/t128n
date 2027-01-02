@@ -86,7 +86,7 @@ export const projectGroups: ProjectGroup[] = [
     projects: [
       {
         name: "doomlog",
-        summary: "Hacker News, releases and AI papers, one per screen",
+        summary: "doomscrolling for nerdy content",
         icon: "doomlog",
         href: "https://t128n.github.io/doomlog/",
       },
@@ -104,7 +104,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "torbit",
-        summary: "Orbit for Windows",
+        summary: "Orbit.so fork for Windows",
         icon: "torbit",
         href: "https://github.com/t128n/torbit",
         featured: true,
@@ -123,7 +123,7 @@ export const projectGroups: ProjectGroup[] = [
     projects: [
       {
         name: "pele-x",
-        summary: "Mermaid diagrams as static SVG in Astro",
+        summary: "integrations for Pele",
         icon: "pele",
         href: "https://t128n.github.io/pele-x/",
       },
@@ -147,7 +147,7 @@ export const projectGroups: ProjectGroup[] = [
       },
       {
         name: "conventional-workspace",
-        summary: "one directory layout for every machine",
+        summary: "standard for developer workspaces",
         icon: "workspace",
         href: "https://github.com/t128n/conventional-workspace",
       },
