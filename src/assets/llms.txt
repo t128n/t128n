@@ -10,6 +10,7 @@ Links
 
   - GitHub: {{ github }}
   - Site: {{ url }}
+  - Projects: {{ url }}/projects/
 {%- if post_count > 0 %}
   - Blog: {{ url }}/blog/
 {%- endif %}

@@ -1,0 +1,68 @@
+<script>
+  // Play an image's `data-hover` animation while its link, heading, or teaser row is hovered or has keyboard focus. The file loads on the first such moment.
+  const canPlay = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
+
+  for (const image of document.querySelectorAll<HTMLImageElement>("img[data-hover]")) {
+    const trigger = image.closest("a, h1, .soon") ?? image;
+    // The copy keeps the still image in memory, so it returns without a reload.
+    const still = image.cloneNode() as HTMLImageElement;
+    let animation: Promise<Blob> | undefined;
+    let hovered = false;
+    let focused = false;
+    let playing = "";
+
+    const active = () => canPlay.matches && (hovered || focused);
+
+    const play = async () => {
+      animation ??= fetch(image.dataset.hover!).then((response) => {
+        if (!response.ok) throw new Error(`Hover animation: ${response.status}`);
+        return response.blob();
+      });
+
+      let blob: Blob;
+      try {
+        blob = await animation;
+      } catch {
+        animation = undefined; // Keep the still image; the next hover tries again.
+        return;
+      }
+      if (!active() || playing) return;
+
+      // A new URL each time restarts the animation at the frame that matches the still image.
+      const url = URL.createObjectURL(blob);
+      playing = url;
+      const next = new Image();
+      next.src = url;
+      await next.decode().catch(() => {});
+      if (playing === url && next.naturalWidth) image.src = url;
+    };
+
+    const update = () => {
+      if (active()) {
+        void play();
+      } else if (playing) {
+        image.src = still.src;
+        URL.revokeObjectURL(playing);
+        playing = "";
+      }
+    };
+
+    trigger.addEventListener("pointerenter", () => {
+      hovered = true;
+      update();
+    });
+    trigger.addEventListener("pointerleave", () => {
+      hovered = false;
+      update();
+    });
+    trigger.addEventListener("focus", () => {
+      focused = trigger.matches(":focus-visible");
+      update();
+    });
+    trigger.addEventListener("blur", () => {
+      focused = false;
+      update();
+    });
+    canPlay.addEventListener("change", update);
+  }
+</script>

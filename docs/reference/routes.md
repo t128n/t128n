@@ -12,6 +12,7 @@ URLs come from the files in `src/pages/` and from the content collections. See [
 | URL           | Source                            | Content                                             |
 | ------------- | --------------------------------- | --------------------------------------------------- |
 | `/`           | `src/pages/index.astro`           | The name, intro, links, projects, and latest notes. |
+| `/projects/`  | `src/pages/projects/index.astro`  | Every project with its icon and a one-line summary. |
 | `/blog/`      | `src/pages/blog/index.astro`      | Published posts, newest first.                      |
 | `/blog/:id/`  | `src/pages/blog/[...slug].astro`  | One published post per collection entry.            |
 | `/notes/`     | `src/pages/notes/index.astro`     | Published notes in full, newest first.              |
@@ -38,7 +39,7 @@ The former writing index points at the blog. `astro.config.ts` registers the ind
 | `/apple-touch-icon.png` | `public/apple-touch-icon.png` | The 180×180 home screen icon.                                                                                          |
 | `/assets/*`             | `public/assets/`              | The portrait, the photo `t128n.png`, and every clay image: full renders as PNG, page versions as WebP, and `card.jpg`. |
 
-Only a page that exports `title` gets an image, and every published post gets one from its `postUrl`. Notes get one from `noteUrl`. Glyphs exports a title, so the images include `/og/blog.jpg`, `/og/glyphs.jpg`, and `/og/404.jpg`, plus `/og/blog-<id>.jpg` per post. The homepage exports none and uses `card.jpg`. The route fails the build when two pathnames flatten to the same slug; see [`collectOgPages`](./og.md#collectogpages).
+Only a page that exports `title` gets an image, and every published post gets one from its `postUrl`. Notes get one from `noteUrl`. Glyphs exports a title, so the images include `/og/projects.jpg`, `/og/blog.jpg`, `/og/glyphs.jpg`, and `/og/404.jpg`, plus `/og/blog-<id>.jpg` per post. The homepage exports none and uses `card.jpg`. The route fails the build when two pathnames flatten to the same slug; see [`collectOgPages`](./og.md#collectogpages).
 
 ## Feeds and discovery
 
