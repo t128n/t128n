@@ -35,13 +35,14 @@ and one plain stylesheet. There is no CSS framework and no component library.
 ## Layout
 
 - One narrow centred column (45rem).
-- Every page but the homepage starts with the author name linking home, and
-  "Projects" and "Notes" links (`src/components/header.astro`). No footer.
+- No header, navigation bar, or footer. The homepage links to the other pages, and
+  each of them ends with a link back: "← Home", "← All notes", or "← All writing".
+  The 404 page links home in its text.
 - Home (`/`): the author name with the avatar as the heading, a one-paragraph intro, the
   GitHub, X, and Email links, a "Projects" label with indented two-column rows
   (name with its icon, short summary) that end with a "coming soon" teaser, an
   "All projects →" link, and the
-  three latest notes (date, excerpt) once one is published. It does not list posts or link to `/blog/`.
+  three latest notes (date, excerpt) with an "All notes →" link once one is published. It does not list posts or link to `/blog/`.
 - Projects (`/projects/`): "Projects" heading, description, and every project in
   labelled groups, two to a row. Homepage and page share `src/lib/projects.ts`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows

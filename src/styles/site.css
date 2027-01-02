@@ -128,23 +128,15 @@ main:focus {
   outline: none;
 }
 
-.site-nav,
 .links {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.5rem;
 }
 
-.site-nav a,
 .links a,
 .back {
   padding-block: 0.375rem;
-}
-
-.site-nav .name {
-  margin-right: auto;
-  color: var(--fg);
-  font-weight: 600;
 }
 
 .back {
@@ -221,7 +213,7 @@ main:focus {
   }
 }
 
-/* The link below the project rows on the homepage, in line with them. */
+/* The link below the project and note rows on the homepage, in line with them. */
 .more {
   display: inline-block;
   margin-left: 1.5rem;

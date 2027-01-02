@@ -18,4 +18,6 @@ const posts = publishedPosts(await getCollection("blog"));
   </div>
 
   {posts.length === 0 ? <p class="dim">No posts yet.</p> : <PostList posts={posts} />}
+
+  <a class="back" href="/">← Home</a>
 </Base>
