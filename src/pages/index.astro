@@ -1,8 +1,10 @@
 ---
 import { getCollection } from "astro:content";
+import HoverImages from "@/components/hover-images.astro";
 import Base from "@/layouts/base.astro";
 import { noteExcerpt, noteUrl, publishedNotes } from "@/lib/notes";
 import { formatDate } from "@/lib/posts";
+import { featuredProjects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
 // Not exported: the homepage has its own social card, so the OG route skips it.
@@ -17,32 +19,7 @@ const links = [
 
 const notes = publishedNotes(await getCollection("notes")).slice(0, 3);
 
-const projects = [
-  {
-    href: "https://packy.js.org",
-    icon: "packy",
-    name: "packy",
-    summary: "npm packages for offline machines",
-  },
-  {
-    href: "https://opencode-shelves.t128n.dev/",
-    icon: "shelves",
-    name: "opencode-shelves",
-    summary: "an inbox sidebar for OpenCode",
-  },
-  {
-    href: "https://opencode-concise.t128n.dev/",
-    icon: "concise",
-    name: "opencode-concise",
-    summary: "shorter OpenCode answers",
-  },
-  {
-    href: "https://github.com/t128n/torbit",
-    icon: "torbit",
-    name: "torbit",
-    summary: "Orbit for Windows",
-  },
-];
+const projects = featuredProjects();
 
 // The first sentence says who; the rest reads as secondary.
 const leadEnd = description.indexOf(". ") + 1;
@@ -99,44 +76,31 @@ const leadEnd = description.indexOf(". ") + 1;
     <h2 id="projects-heading">Projects</h2>
     <ul class="rows">
       {
-        projects.map((project) => (
-          <li>
-            <a href={project.href}>
-              <strong>
-                {project.name}
-                <img
-                  class="emoji"
-                  src={`/assets/${project.icon}.webp`}
-                  data-hover={`/assets/${project.icon}-hover.webp`}
-                  width="24"
-                  height="24"
-                  alt=""
-                  decoding="sync"
-                />
-              </strong>
-              <span>{project.summary}</span>
-            </a>
-          </li>
-        ))
+        projects.map((project) => {
+          const Row = project.href ? "a" : "div";
+          return (
+            <li>
+              <Row href={project.href} class:list={{ soon: !project.href }}>
+                <strong>
+                  {project.name}
+                  <img
+                    class="emoji"
+                    src={`/assets/${project.icon}.webp`}
+                    data-hover={`/assets/${project.icon}-hover.webp`}
+                    width="24"
+                    height="24"
+                    alt=""
+                    decoding="sync"
+                  />
+                </strong>
+                <span>{project.summary}</span>
+              </Row>
+            </li>
+          );
+        })
       }
-      <li>
-        <div class="soon">
-          <strong>
-            agentic engineering
-            <img
-              class="emoji"
-              src="/assets/soon.webp"
-              data-hover="/assets/soon-hover.webp"
-              width="24"
-              height="24"
-              alt=""
-              decoding="sync"
-            />
-          </strong>
-          <span>coming soon</span>
-        </div>
-      </li>
     </ul>
+    <a class="more" href="/projects/">All projects →</a>
   </section>
 
   {
@@ -155,76 +119,10 @@ const leadEnd = description.indexOf(". ") + 1;
             </li>
           ))}
         </ol>
+          <a class="more" href="/notes/">All notes →</a>
       </section>
     )
   }
 
-  <script>
-    // Play an image's `data-hover` animation while its link, heading, or teaser row is hovered or has keyboard focus. The file loads on the first such moment.
-    const canPlay = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-
-    for (const image of document.querySelectorAll<HTMLImageElement>("img[data-hover]")) {
-      const trigger = image.closest("a, h1, .soon") ?? image;
-      // The copy keeps the still image in memory, so it returns without a reload.
-      const still = image.cloneNode() as HTMLImageElement;
-      let animation: Promise<Blob> | undefined;
-      let hovered = false;
-      let focused = false;
-      let playing = "";
-
-      const active = () => canPlay.matches && (hovered || focused);
-
-      const play = async () => {
-        animation ??= fetch(image.dataset.hover!).then((response) => {
-          if (!response.ok) throw new Error(`Hover animation: ${response.status}`);
-          return response.blob();
-        });
-
-        let blob: Blob;
-        try {
-          blob = await animation;
-        } catch {
-          animation = undefined; // Keep the still image; the next hover tries again.
-          return;
-        }
-        if (!active() || playing) return;
-
-        // A new URL each time restarts the animation at the frame that matches the still image.
-        const url = URL.createObjectURL(blob);
-        playing = url;
-        const next = new Image();
-        next.src = url;
-        await next.decode().catch(() => {});
-        if (playing === url && next.naturalWidth) image.src = url;
-      };
-
-      const update = () => {
-        if (active()) {
-          void play();
-        } else if (playing) {
-          image.src = still.src;
-          URL.revokeObjectURL(playing);
-          playing = "";
-        }
-      };
-
-      trigger.addEventListener("pointerenter", () => {
-        hovered = true;
-        update();
-      });
-      trigger.addEventListener("pointerleave", () => {
-        hovered = false;
-        update();
-      });
-      trigger.addEventListener("focus", () => {
-        focused = trigger.matches(":focus-visible");
-        update();
-      });
-      trigger.addEventListener("blur", () => {
-        focused = false;
-        update();
-      });
-      canPlay.addEventListener("change", update);
-    }
-  </script>
+  <HoverImages />
 </Base>

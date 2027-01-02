@@ -19,11 +19,13 @@ Each colour token holds both schemes through `light-dark()`, and `color-scheme: 
 
 Projects, latest notes, and the writing list share `.rows`: an indented list where each row is one link with a fixed first column (name or date) and a second column that takes the rest. Rows wrap to two lines on a narrow screen and get more padding on touch devices. The last project row is a teaser, `.soon`: a name with its icon, and "coming soon" in place of a summary. It is not a link, so it has no hover colour and takes no keyboard focus.
 
+The projects page uses `.projects` instead: a 64px icon beside the name and summary, two projects to a row, or one on a narrow screen.
+
 ## Images
 
 Every image lives in `public/assets/` and is served under `/assets/` with a stable URL, such as `/assets/portrait.png`. The PNG files are the full renders; pages load the small WebP versions. On the homepage, `.emoji` sets the avatar and the project icons at emoji size after the name they belong to. The 404 page shows one scene, which plays as a loop. A `<picture>` in `src/pages/404.astro` gives readers who prefer reduced motion the still `404.webp`, and their browser never loads the loop.
 
-The avatar nods, blinks, and raises its mug while the name is hovered, and a project icon moves while its row is active. A small script in `src/pages/index.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link, a heading, or the teaser row plays while that whole element is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
+The avatar nods, blinks, and raises its mug while the name is hovered, and a project icon moves while its row is active. A small script in `src/components/hover-images.astro` loads each animation the first time it plays and swaps it in once it is decoded. It handles every image with a `data-hover` URL; an image inside a link, a heading, or the teaser row plays while that whole element is hovered or has keyboard focus. It does nothing on a device without hover or when the reader prefers reduced motion.
 
 ## Reading flow
 

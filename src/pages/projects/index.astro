@@ -1,0 +1,50 @@
+---
+import HoverImages from "@/components/hover-images.astro";
+import Base from "@/layouts/base.astro";
+import { projectGroups } from "@/lib/projects";
+import { site } from "@/lib/site";
+
+export const title = site.projects.title;
+export const description = site.projects.description;
+---
+
+<Base title={title} description={description}>
+  <div class="intro">
+    <h1 class="title">{title}</h1>
+    <p class="dim">{description}</p>
+  </div>
+
+  {
+    projectGroups.map((group) => (
+      <section aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <ul class="projects">
+          {group.projects.map((project) => {
+            const Row = project.href ? "a" : "div";
+            return (
+              <li>
+                <Row href={project.href} class:list={{ soon: !project.href }}>
+                  <img
+                    src={`/assets/${project.icon}.webp`}
+                    data-hover={`/assets/${project.icon}-hover.webp`}
+                    width="64"
+                    height="64"
+                    alt=""
+                  />
+                  <span>
+                    <strong>{project.name}</strong>
+                    {project.summary}
+                  </span>
+                </Row>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+
+  <a class="back" href="/">← Home</a>
+
+  <HoverImages />
+</Base>

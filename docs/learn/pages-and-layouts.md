@@ -23,16 +23,16 @@ const paths = posts.map((post) => ({ params: { slug: postSlug(post) } }));
 
 ## The base layout
 
-`src/layouts/base.astro` is the HTML shell. It loads the site stylesheet, renders the document head, the skip link, the header, and the main landmark with its single narrow column (45rem). The stylesheet follows `prefers-color-scheme` without a script.
+`src/layouts/base.astro` is the HTML shell. It loads the site stylesheet, renders the document head, the skip link, and the main landmark with its single narrow column (45rem). The stylesheet follows `prefers-color-scheme` without a script.
 
-It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noindex`, and `image`. Every page but the homepage shows the header; there is no footer.
+It accepts `title`, `description`, `type`, `publishedTime`, `modifiedTime`, `noindex`, and `image`. There is no header, navigation bar, or footer: the homepage links to the other pages, and each page ends with a link back. The 404 page links home in its text.
 
 ## Shared components
 
-`src/components/header.astro` renders the author name linking home and a link to the notes. The homepage skips it, because its heading is the name.
 `src/components/post-list.astro` renders the writing rows (date, then title) used on the blog index.
+`src/components/hover-images.astro` holds the script that plays the hover animations on the homepage and the projects page.
 
-The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, a last row for a project that is "coming soon", and the three latest notes once one is published. It does not list posts or link to `/blog/`. The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
+The homepage shows the author name with the avatar as its heading, the site description, the GitHub, X, and Email links, a "Projects" label with selected projects and their icons, a last row for a project that is "coming soon", a link to all projects, and the three latest notes with a link to all notes once one is published. It does not list posts or link to `/blog/`. The projects page shows every project in labelled groups, with a larger icon beside its name and summary. Both pages read [`projectGroups`](../reference/projects.md#projectgroups). The blog index shows a "Writing" heading, the description, and the post rows. `/glyphs/` is excluded from the sitemap along with `/404/`.
 
 ## Article metadata
 

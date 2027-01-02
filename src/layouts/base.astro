@@ -1,7 +1,6 @@
 ---
 import "@/styles/site.css";
 
-import Header from "@/components/header.astro";
 import { ogSlug } from "@/lib/og";
 import { site } from "@/lib/site";
 
@@ -86,7 +85,6 @@ const ogImage = new URL(image.src, Astro.site ?? site.url);
   <body>
     <a class="skip" href="#main-content">Skip to content</a>
     <div class="page">
-      <Header />
       <main id="main-content" tabindex="-1">
         <slot />
       </main>

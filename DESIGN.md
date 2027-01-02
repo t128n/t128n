@@ -8,8 +8,8 @@ and one plain stylesheet. There is no CSS framework and no component library.
 - One narrow column of small, tightly set text. Spacing and a dimmed second
   colour carry the hierarchy: no rules, shadows, or cards.
 - Amber links are the only colour in the interface. The clay images bring their
-  own warm palette and appear only on the homepage, the 404 page, and the social
-  images.
+  own warm palette and appear only on the homepage, the projects page, the 404
+  page, and the social images.
 - Images stay small and inside the column: no full-width hero, no images on
   notes, no icons for the GitHub, X, and Email links.
 - Geist Variable for text; Geist Mono only for `code`, `kbd`, `pre`, `samp`.
@@ -18,8 +18,8 @@ and one plain stylesheet. There is no CSS framework and no component library.
 ## Foundation
 
 - Astro static site generation. Pages ship no JavaScript, with two exceptions:
-  the homepage has a small script for the hover animations, and `/glyphs/` adds its
-  own.
+  the homepage and the projects page share a small script for the hover animations,
+  and `/glyphs/` adds its own.
 - Astro content collections for blog articles and notes.
 - `src/styles/site.css` is the whole design: tokens as custom properties, the
   page shell, the two-column rows, the Markdown `.prose` flow, Shiki code
@@ -35,12 +35,16 @@ and one plain stylesheet. There is no CSS framework and no component library.
 ## Layout
 
 - One narrow centred column (45rem).
-- Every page but the homepage starts with the author name linking home and a
-  "Notes" link (`src/components/header.astro`). No footer.
+- No header, navigation bar, or footer. The homepage links to the other pages, and
+  each of them ends with a link back: "← Home", "← All notes", or "← All writing".
+  The 404 page links home in its text.
 - Home (`/`): the author name with the avatar as the heading, a one-paragraph intro, the
   GitHub, X, and Email links, a "Projects" label with indented two-column rows
-  (name with its icon, short summary) that end with a "coming soon" teaser, and the
-  three latest notes (date, excerpt) once one is published. It does not list posts or link to `/blog/`.
+  (name with its icon, short summary) that end with a "coming soon" teaser, an
+  "All projects →" link, and the
+  three latest notes (date, excerpt) with an "All notes →" link once one is published. It does not list posts or link to `/blog/`.
+- Projects (`/projects/`): "Projects" heading, description, and every project in
+  labelled groups, two to a row. Homepage and page share `src/lib/projects.ts`.
 - Blog index (`/blog/`): "Writing" heading, description, and the post rows
   (`src/components/post-list.astro`).
 - Notes (`/notes/`): "Notes" heading, description, and every note in full under
@@ -57,7 +61,8 @@ and one plain stylesheet. There is no CSS framework and no component library.
   `/assets/portrait.png`. The clay images come from
   [t128n/assets](https://github.com/t128n/assets).
 - The avatar and the project icons are the size of an emoji (24px) and follow the
-  name they belong to. The homepage has no larger image.
+  name they belong to. The homepage has no larger image. On the projects page the
+  icons are 64px and stand before the name.
 - Every image sets `width` and `height`. An icon beside a visible name has an
   empty `alt`.
 - The avatar nods, blinks, and raises its mug while the name is hovered. A project
