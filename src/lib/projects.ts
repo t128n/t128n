@@ -77,7 +77,7 @@ export const projectGroups: ProjectGroup[] = [
         icon: "prompts",
         href: "https://github.com/t128n/prompts",
       },
-      { name: "agentic engineering", summary: "coming soon", icon: "soon", featured: true },
+      { name: "agentic engineering", summary: "coming soon", icon: "handbook", featured: true },
     ],
   },
   {
