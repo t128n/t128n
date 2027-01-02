@@ -37,7 +37,7 @@ A labelled group on the projects page. `id` is the anchor of its heading.
 export declare const projectGroups: ProjectGroup[];
 ```
 
-Every project, in the order the page shows them. To add one, copy its two images from `web/` in [t128n/assets](https://github.com/t128n/assets) to `public/assets/` and add an entry to `src/lib/projects.ts`. A test fails when an image is missing.
+Every project, in the order the page shows them. To add one, add an entry to `src/lib/projects.ts` and run [`bun run assets`](./scripts.md#updating-the-images), which copies its two images. A test fails when an image is missing.
 
 ## featuredProjects
 

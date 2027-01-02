@@ -12,7 +12,8 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "test": "bun test",
-    "note": "bun scripts/note.ts"
+    "note": "bun scripts/note.ts",
+    "assets": "bun scripts/assets.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
